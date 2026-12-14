@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import './App.css'
+import { findRelevant } from './search'
 
 const STORAGE_KEY = 'knowledge-garden-entries'
 
@@ -183,23 +184,6 @@ function App() {
       .slice(-8)
       .map(({ role, content }) => ({ role, content }))
 
-    const savedEntries = getSavedEntries()
-    const queryWords = message.toLowerCase().split(/\W+/).filter(Boolean)
-
-    const relevantEntries = savedEntries
-      .map((entry) => {
-        const text = `${entry.title} ${entry.category} ${entry.notes}`.toLowerCase()
-        const score = queryWords.reduce(
-          (total, word) => total + (text.includes(word) ? 1 : 0),
-          0
-        )
-        return { entry, score }
-      })
-      .filter((item) => item.score > 0)
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 5)
-      .map((item) => item.entry)
-
     setChatMessages((current) => [
       ...current,
       { role: 'user', content: message, usedEntries: [] },
@@ -209,6 +193,12 @@ function App() {
     setChatLoading(true)
 
     try {
+      const relevantEntries = await findRelevant(
+        message,
+        getSavedEntries(),
+        saveEntries
+      )
+
       const response = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -535,7 +525,7 @@ function App() {
 
                     {message.usedEntries?.length > 0 && (
                       <div className="used-entries">
-                        <span>Based on your entries:</span>
+                        <span>Notes checked:</span>
                         {message.usedEntries.map((entry) => (
                           <span className="used-entry-tag" key={entry.id}>
                             {entry.title}
