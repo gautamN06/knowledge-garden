@@ -89,3 +89,28 @@ input, select, textarea { width: 100%; padding: 12px 14px; border: 1px solid var
 .suggestion-chip:hover {
   background: rgba(0, 0, 0, 0.05);
 }
+
+
+.entry-related {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 0.85rem;
+}
+
+.entry-related span {
+  opacity: 0.7;
+}
+
+.related-link {
+  border: none;
+  background: transparent;
+  color: #3f7d4e;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+  font-size: inherit;
+}
+

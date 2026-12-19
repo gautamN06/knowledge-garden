@@ -1,184 +1,221 @@
-import { useEffect, useState } from 'react'
-import './App.css'
-import { findRelevant } from './search'
-import { SAMPLE_NOTES } from './sampleNotes'
+import { useEffect, useState } from "react";
+import "./App.css";
+import { findRelevant, embedMissing, findRelated } from "./search";
+import { SAMPLE_NOTES } from "./sampleNotes";
 
-const STORAGE_KEY = 'knowledge-garden-entries'
+const STORAGE_KEY = "knowledge-garden-entries";
 
 function getSavedEntries() {
   try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]')
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
   } catch {
-    return []
+    return [];
   }
 }
 
 function saveEntries(entries) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(entries))
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
 }
 
 function filterEntries(entries, search, category) {
-  const query = search.trim().toLowerCase()
+  const query = search.trim().toLowerCase();
 
   return entries.filter((entry) => {
     const matchesSearch =
       !query ||
       entry.title.toLowerCase().includes(query) ||
-      entry.notes.toLowerCase().includes(query)
+      entry.notes.toLowerCase().includes(query);
 
-    const matchesCategory = !category || entry.category === category
+    const matchesCategory = !category || entry.category === category;
 
-    return matchesSearch && matchesCategory
-  })
+    return matchesSearch && matchesCategory;
+  });
 }
 
 const SUGGESTED_QUESTIONS = [
-  'Which book is about distraction instead of fear?',
-  'What have I said about Orwell?',
-  'Who wrote the first computer program?',
-  'Which movies have I saved?',
-]
-
+  "Which book is about distraction instead of fear?",
+  "What have I said about Orwell?",
+  "Who wrote the first computer program?",
+  "Which movies have I saved?",
+];
 
 function App() {
-  const [entries, setEntries] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState('')
-  const [search, setSearch] = useState('')
-  const [category, setCategory] = useState('')
-  const [activePage, setActivePage] = useState('garden')
+  const [entries, setEntries] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("");
+  const [activePage, setActivePage] = useState("garden");
 
-  const [chatInput, setChatInput] = useState('')
+  const [related, setRelated] = useState({});
+  const [connectionsTick, setConnectionsTick] = useState(0);
+
+  const [chatInput, setChatInput] = useState("");
   const [chatMessages, setChatMessages] = useState([
     {
-      role: 'assistant',
-      content: 'Hey! Ask me about anything in your knowledge garden!',
+      role: "assistant",
+      content: "Hey! Ask me about anything in your knowledge garden!",
       usedEntries: [],
     },
-  ])
-  const [chatLoading, setChatLoading] = useState(false)
-  const [chatError, setChatError] = useState('')
+  ]);
+  const [chatLoading, setChatLoading] = useState(false);
+  const [chatError, setChatError] = useState("");
 
-  const [showForm, setShowForm] = useState(false)
-  const [newTitle, setNewTitle] = useState('')
-  const [newCategory, setNewCategory] = useState('Book')
-  const [newNotes, setNewNotes] = useState('')
-  const [saving, setSaving] = useState(false)
-  const [formError, setFormError] = useState('')
+  const [showForm, setShowForm] = useState(false);
+  const [newTitle, setNewTitle] = useState("");
+  const [newCategory, setNewCategory] = useState("Book");
+  const [newNotes, setNewNotes] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [formError, setFormError] = useState("");
 
-  const [editingEntry, setEditingEntry] = useState(null)
-  const [editTitle, setEditTitle] = useState('')
-  const [editCategory, setEditCategory] = useState('Book')
-  const [editNotes, setEditNotes] = useState('')
-  const [editError, setEditError] = useState('')
-  const [savingEdit, setSavingEdit] = useState(false)
+  const [editingEntry, setEditingEntry] = useState(null);
+  const [editTitle, setEditTitle] = useState("");
+  const [editCategory, setEditCategory] = useState("Book");
+  const [editNotes, setEditNotes] = useState("");
+  const [editError, setEditError] = useState("");
+  const [savingEdit, setSavingEdit] = useState(false);
 
-  const [openMenuId, setOpenMenuId] = useState(null)
+  const [openMenuId, setOpenMenuId] = useState(null);
 
   useEffect(() => {
     try {
-      setLoading(true)
-      setError('')
-      setEntries(filterEntries(getSavedEntries(), search, category))
+      setLoading(true);
+      setError("");
+      setEntries(filterEntries(getSavedEntries(), search, category));
     } catch {
-      setError('Could not load your saved entries.')
+      setError("Could not load your saved entries.");
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }, [search, category])
+  }, [search, category]);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadConnections() {
+      try {
+        await embedMissing(getSavedEntries, saveEntries);
+      } catch {
+        // connections are a bonus, so ignore embedding errors
+      }
+
+      if (cancelled) return;
+
+      const all = getSavedEntries();
+      const map = {};
+      all.forEach((entry) => {
+        map[entry.id] = findRelated(entry, all);
+      });
+      setRelated(map);
+    }
+
+    loadConnections();
+    return () => {
+      cancelled = true;
+    };
+  }, [connectionsTick]);
 
   function handleAddEntry(event) {
-    event.preventDefault()
-    setSaving(true)
-    setFormError('')
+    event.preventDefault();
+    setSaving(true);
+    setFormError("");
 
     try {
-      const savedEntries = getSavedEntries()
+      const savedEntries = getSavedEntries();
 
       const newEntry = {
         id: Date.now(),
         title: newTitle.trim(),
         category: newCategory,
         notes: newNotes.trim(),
-      }
+      };
 
-      const updatedEntries = [...savedEntries, newEntry]
-      saveEntries(updatedEntries)
-      setEntries(filterEntries(updatedEntries, search, category))
+      const updatedEntries = [...savedEntries, newEntry];
+      saveEntries(updatedEntries);
+      setEntries(filterEntries(updatedEntries, search, category));
+      setConnectionsTick((tick) => tick + 1);
 
-      setNewTitle('')
-      setNewCategory('Book')
-      setNewNotes('')
-      setShowForm(false)
+      setNewTitle("");
+      setNewCategory("Book");
+      setNewNotes("");
+      setShowForm(false);
     } catch {
-      setFormError('Could not save entry. Please try again.')
+      setFormError("Could not save entry. Please try again.");
     } finally {
-      setSaving(false)
+      setSaving(false);
     }
   }
 
   function handleDeleteEntry(entryId) {
     const confirmed = window.confirm(
-      'Are you sure you want to delete this entry?'
-    )
+      "Are you sure you want to delete this entry?",
+    );
 
-    if (!confirmed) return
+    if (!confirmed) return;
 
     try {
-      const savedEntries = getSavedEntries()
+      const savedEntries = getSavedEntries();
       const updatedEntries = savedEntries.filter(
-        (entry) => entry.id !== entryId
-      )
+        (entry) => entry.id !== entryId,
+      );
 
-      saveEntries(updatedEntries)
-      setEntries(filterEntries(updatedEntries, search, category))
+      saveEntries(updatedEntries);
+      setEntries(filterEntries(updatedEntries, search, category));
+      setConnectionsTick((tick) => tick + 1);
     } catch {
-      alert('Could not delete entry. Please try again.')
+      alert("Could not delete entry. Please try again.");
     }
   }
 
-    function handleLoadSamples() {
+  function handleLoadSamples() {
     try {
-      const savedEntries = getSavedEntries()
+      const savedEntries = getSavedEntries();
       const existingTitles = new Set(
-        savedEntries.map((entry) => entry.title.toLowerCase())
-      )
+        savedEntries.map((entry) => entry.title.toLowerCase()),
+      );
 
       const newOnes = SAMPLE_NOTES.filter(
-        (note) => !existingTitles.has(note.title.toLowerCase())
-      )
+        (note) => !existingTitles.has(note.title.toLowerCase()),
+      );
 
-      const updatedEntries = [...savedEntries, ...newOnes]
-      saveEntries(updatedEntries)
-      setEntries(filterEntries(updatedEntries, search, category))
+      const updatedEntries = [...savedEntries, ...newOnes];
+      saveEntries(updatedEntries);
+      setEntries(filterEntries(updatedEntries, search, category));
+      setConnectionsTick((tick) => tick + 1);
     } catch {
-      setError('Could not load sample notes.')
+      setError("Could not load sample notes.");
     }
+  }
+
+  function jumpToEntry(entryId) {
+    document
+      .getElementById(`entry-${entryId}`)
+      ?.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
   function startEditing(entry) {
-    setEditingEntry(entry)
-    setEditTitle(entry.title)
-    setEditCategory(entry.category)
-    setEditNotes(entry.notes)
-    setEditError('')
+    setEditingEntry(entry);
+    setEditTitle(entry.title);
+    setEditCategory(entry.category);
+    setEditNotes(entry.notes);
+    setEditError("");
   }
 
   function cancelEditing() {
-    setEditingEntry(null)
-    setEditTitle('')
-    setEditCategory('Book')
-    setEditNotes('')
-    setEditError('')
+    setEditingEntry(null);
+    setEditTitle("");
+    setEditCategory("Book");
+    setEditNotes("");
+    setEditError("");
   }
 
   function handleSaveEdit(event) {
-    event.preventDefault()
-    setSavingEdit(true)
-    setEditError('')
+    event.preventDefault();
+    setSavingEdit(true);
+    setEditError("");
 
     try {
-      const savedEntries = getSavedEntries()
+      const savedEntries = getSavedEntries();
 
       const updatedEntries = savedEntries.map((entry) =>
         entry.id === editingEntry.id
@@ -188,94 +225,97 @@ function App() {
               category: editCategory,
               notes: editNotes.trim(),
             }
-          : entry
-      )
+          : entry,
+      );
 
-      saveEntries(updatedEntries)
-      setEntries(filterEntries(updatedEntries, search, category))
-      cancelEditing()
+      saveEntries(updatedEntries);
+      setEntries(filterEntries(updatedEntries, search, category));
+      setConnectionsTick((tick) => tick + 1);
+      cancelEditing();
     } catch {
-      setEditError('Could not save changes. Please try again.')
+      setEditError("Could not save changes. Please try again.");
     } finally {
-      setSavingEdit(false)
+      setSavingEdit(false);
     }
   }
 
   async function handleSendMessage(event) {
-    event.preventDefault()
+    event.preventDefault();
 
-    const message = chatInput.trim()
-    if (!message || chatLoading) return
+    const message = chatInput.trim();
+    if (!message || chatLoading) return;
 
     const history = chatMessages
-      .filter((item) => item.role === 'user' || item.role === 'assistant')
+      .filter((item) => item.role === "user" || item.role === "assistant")
       .slice(-8)
-      .map(({ role, content }) => ({ role, content }))
+      .map(({ role, content }) => ({ role, content }));
 
     setChatMessages((current) => [
       ...current,
-      { role: 'user', content: message, usedEntries: [] },
-    ])
-    setChatInput('')
-    setChatError('')
-    setChatLoading(true)
+      { role: "user", content: message, usedEntries: [] },
+    ]);
+    setChatInput("");
+    setChatError("");
+    setChatLoading(true);
 
     try {
       const relevantEntries = await findRelevant(
         message,
         getSavedEntries(),
-        saveEntries
-      )
+        saveEntries,
+      );
 
-      const response = await fetch('/api/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           message,
           history,
           entries: relevantEntries,
         }),
-      })
+      });
 
       if (!response.ok) {
-        let message = 'Something went wrong getting an answer. Please try again.'
+        let message =
+          "Something went wrong getting an answer. Please try again.";
 
         if (response.status == 404) {
-          message = 'The chat API is not set up yet. Your saved entries still work.'
+          message =
+            "The chat API is not set up yet. Your saved entries still work.";
         } else if (response.status == 429) {
-          message = "You're asking a lot of questions. Give it a minute and try again."
+          message =
+            "You're asking a lot of questions. Give it a minute and try again.";
         }
 
-        throw new Error(message)
+        throw new Error(message);
       }
 
-
-      const data = await response.json()
+      const data = await response.json();
 
       setChatMessages((current) => [
         ...current,
         {
-          role: 'assistant',
+          role: "assistant",
           content: data.reply,
           usedEntries: data.used_entries ?? relevantEntries,
         },
-      ])
+      ]);
     } catch (err) {
-      setChatError(err.message || 'Something went wrong.')
+      setChatError(err.message || "Something went wrong.");
     } finally {
-      setChatLoading(false)
+      setChatLoading(false);
     }
   }
 
   const categories = [
-    'Book',
-    'Person',
-    'Movie',
-    'Show',
-    'Game',
-    'Idea',
-    'Other',
-  ]
+    "Book",
+    "Person",
+    "Movie",
+    "Show",
+    "Game",
+    "Idea",
+    "Other",
+  ];
 
   return (
     <div className="app">
@@ -287,14 +327,14 @@ function App() {
 
         <nav className="sidebar-nav">
           <button
-            className={activePage === 'garden' ? 'nav-item active' : 'nav-item'}
-            onClick={() => setActivePage('garden')}
+            className={activePage === "garden" ? "nav-item active" : "nav-item"}
+            onClick={() => setActivePage("garden")}
           >
             <span>🌿</span> My Garden
           </button>
           <button
-            className={activePage === 'chat' ? 'nav-item active' : 'nav-item'}
-            onClick={() => setActivePage('chat')}
+            className={activePage === "chat" ? "nav-item active" : "nav-item"}
+            onClick={() => setActivePage("chat")}
           >
             <span>💬</span> Ask Your Garden
           </button>
@@ -306,7 +346,7 @@ function App() {
       </aside>
 
       <main className="main-content">
-        {activePage === 'garden' ? (
+        {activePage === "garden" ? (
           <>
             <header className="page-header">
               <div>
@@ -320,11 +360,11 @@ function App() {
               <button
                 className="primary-button"
                 onClick={() => {
-                  setShowForm(!showForm)
-                  setFormError('')
+                  setShowForm(!showForm);
+                  setFormError("");
                 }}
               >
-                {showForm ? 'Cancel' : '+ Add Entry'}
+                {showForm ? "Cancel" : "+ Add Entry"}
               </button>
             </header>
 
@@ -367,7 +407,7 @@ function App() {
                 {formError && <p className="error-message">{formError}</p>}
 
                 <button className="primary-button" disabled={saving}>
-                  {saving ? 'Saving...' : 'Save Entry'}
+                  {saving ? "Saving..." : "Save Entry"}
                 </button>
               </form>
             )}
@@ -404,9 +444,7 @@ function App() {
               <div className="empty-state">
                 <div className="empty-icon">🌱</div>
                 <h2>Your garden is waiting to grow</h2>
-                <p>
-                  Add your first entry, or try a different search.
-                </p>
+                <p>Add your first entry, or try a different search.</p>
                 {!showForm && (
                   <button
                     className="primary-button"
@@ -427,17 +465,18 @@ function App() {
             ) : (
               <>
                 <p className="entry-count">
-                  {entries.length} {entries.length === 1 ? 'entry' : 'entries'}
+                  {entries.length} {entries.length === 1 ? "entry" : "entries"}
                 </p>
 
                 <div className="entries-grid">
                   {entries.map((entry) => (
-                    <article className="entry-card" key={entry.id}>
+                    <article
+                      className="entry-card"
+                      key={entry.id}
+                      id={`entry-${entry.id}`}
+                    >
                       {editingEntry?.id === entry.id ? (
-                        <form
-                          className="edit-form"
-                          onSubmit={handleSaveEdit}
-                        >
+                        <form className="edit-form" onSubmit={handleSaveEdit}>
                           <label>Title</label>
                           <input
                             value={editTitle}
@@ -480,7 +519,7 @@ function App() {
                               className="primary-button"
                               disabled={savingEdit}
                             >
-                              {savingEdit ? 'Saving...' : 'Save'}
+                              {savingEdit ? "Saving..." : "Save"}
                             </button>
                             <button
                               type="button"
@@ -502,7 +541,7 @@ function App() {
                               aria-label={`Options for ${entry.title}`}
                               onClick={() =>
                                 setOpenMenuId(
-                                  openMenuId === entry.id ? null : entry.id
+                                  openMenuId === entry.id ? null : entry.id,
                                 )
                               }
                             >
@@ -512,16 +551,16 @@ function App() {
                               <div className="entry-menu">
                                 <button
                                   onClick={() => {
-                                    startEditing(entry)
-                                    setOpenMenuId(null)
+                                    startEditing(entry);
+                                    setOpenMenuId(null);
                                   }}
                                 >
                                   Edit
                                 </button>
                                 <button
                                   onClick={() => {
-                                    handleDeleteEntry(entry.id)
-                                    setOpenMenuId(null)
+                                    handleDeleteEntry(entry.id);
+                                    setOpenMenuId(null);
                                   }}
                                 >
                                   Delete
@@ -532,6 +571,22 @@ function App() {
 
                           <h2>{entry.title}</h2>
                           <p className="entry-notes">{entry.notes}</p>
+
+                          {related[entry.id]?.length > 0 && (
+                            <p className="entry-related">
+                              <span>Connected to:</span>
+                              {related[entry.id].map((item) => (
+                                <button
+                                  key={item.id}
+                                  type="button"
+                                  className="related-link"
+                                  onClick={() => jumpToEntry(item.id)}
+                                >
+                                  {item.title}
+                                </button>
+                              ))}
+                            </p>
+                          )}
                         </>
                       )}
                     </article>
@@ -556,11 +611,11 @@ function App() {
               <div className="chat-messages">
                 {chatMessages.map((message, index) => (
                   <div
-                    className={`chat-message ${message.role === 'user' ? 'user-message' : 'assistant-message'}`}
+                    className={`chat-message ${message.role === "user" ? "user-message" : "assistant-message"}`}
                     key={`${message.role}-${index}`}
                   >
                     <div className="message-role">
-                      {message.role === 'user' ? 'You' : 'Garden Assistant'}
+                      {message.role === "user" ? "You" : "Garden Assistant"}
                     </div>
                     <p>{message.content}</p>
 
@@ -585,7 +640,7 @@ function App() {
               </div>
 
               {chatError && <p className="error-message">{chatError}</p>}
-              
+
               {chatMessages.length === 1 && (
                 <div className="suggestions">
                   <span>Try asking:</span>
@@ -614,7 +669,7 @@ function App() {
                   className="primary-button"
                   disabled={chatLoading || !chatInput.trim()}
                 >
-                  {chatLoading ? 'Thinking...' : 'Send'}
+                  {chatLoading ? "Thinking..." : "Send"}
                 </button>
               </form>
 
@@ -626,7 +681,7 @@ function App() {
         )}
       </main>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;

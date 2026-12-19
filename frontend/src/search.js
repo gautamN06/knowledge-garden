@@ -64,3 +64,54 @@ export async function findRelevant(question, entries, save, limit = 5) {
       notes,
     }))
 }
+
+// embeds notes that are new and edited, saving them 
+// takes functions to read and save notes so it always save on top of 
+// the latests notes and doesn't overwrite a note you added while it was waiting 
+
+// Embeds any notes that are new or edited, then saves them.
+// Takes functions to read and save notes, so it always saves on top of the
+// latest notes and can't overwrite a note you added while it was waiting.
+export async function embedMissing(getEntries, save) {
+  const stale = getEntries().filter((e) => e.embeddedText !== entryText(e))
+  const updates = new Map()
+
+  for (let i = 0; i < stale.length; i += 50) {
+    const batch = stale.slice(i, i + 50)
+    const vectors = await embed(batch.map(entryText))
+
+    batch.forEach((entry, j) => {
+      updates.set(entry.id, {
+        embedding: vectors[j],
+        embeddedText: entryText(entry),
+      })
+    })
+  }
+
+  if (updates.size === 0) return
+
+  const latest = getEntries().map((entry) => {
+    const update = updates.get(entry.id)
+    return update && update.embeddedText === entryText(entry)
+      ? { ...entry, ...update }
+      : entry
+  })
+
+  save(latest)
+}
+
+// The notes closest in meaning to one note (skips weak matches).
+export function findRelated(entry, entries, limit = 3, minScore = 0.35) {
+  if (!entry.embedding) return []
+
+  return entries
+    .filter((other) => other.id !== entry.id && other.embedding)
+    .map((other) => ({
+      id: other.id,
+      title: other.title,
+      score: cosineSimilarity(entry.embedding, other.embedding),
+    }))
+    .filter((other) => other.score >= minScore)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit)
+}
