@@ -7,8 +7,27 @@ export default async function handler(req, res) {
   try {
     const { message, history = [], entries = [] } = req.body || {}
 
-    if (!message || typeof message !== 'string') {
-      return res.status(400).json({ error: 'A message is required.' })
+    if (!message || typeof message !== 'string' || message.length > 2000) {
+      return res.status(400).json({ error: 'Send a message of up to 2000 characters.' })
+    }
+
+    const validEntries =
+      Array.isArray(entries) &&
+      entries.length <= 10 &&
+      entries.every(
+        (e) =>
+          e &&
+          typeof e.title === 'string' && e.title.length <= 200 &&
+          typeof e.category === 'string' && e.category.length <= 100 &&
+          typeof e.notes === 'string' && e.notes.length <= 8000
+      )
+
+    if (!validEntries) {
+      return res.status(400).json({ error: 'Send up to 10 entries with valid fields.' })
+    }
+
+    if (!Array.isArray(history)) {
+      return res.status(400).json({ error: 'History must be a list.' })
     }
 
     const notes = entries
@@ -40,6 +59,7 @@ export default async function handler(req, res) {
         },
         body: JSON.stringify({
           model: 'gpt-4.1-mini',
+          max_output_tokens: 600,
           instructions: `You are the AI assistant for a Personal Knowledge Garden.
 
 Answer the user's questions using their saved entries when relevant.
