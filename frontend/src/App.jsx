@@ -32,6 +32,14 @@ function filterEntries(entries, search, category) {
   })
 }
 
+const SUGGESTED_QUESTIONS = [
+  'Which book is about distraction instead of fear?',
+  'What have I said about Orwell?',
+  'Who wrote the first computer program?',
+  'Which movies have I saved?',
+]
+
+
 function App() {
   const [entries, setEntries] = useState([])
   const [loading, setLoading] = useState(true)
@@ -577,6 +585,22 @@ function App() {
               </div>
 
               {chatError && <p className="error-message">{chatError}</p>}
+              
+              {chatMessages.length === 1 && (
+                <div className="suggestions">
+                  <span>Try asking:</span>
+                  {SUGGESTED_QUESTIONS.map((question) => (
+                    <button
+                      key={question}
+                      type="button"
+                      className="suggestion-chip"
+                      onClick={() => setChatInput(question)}
+                    >
+                      {question}
+                    </button>
+                  ))}
+                </div>
+              )}
 
               <form className="chat-form" onSubmit={handleSendMessage}>
                 <input

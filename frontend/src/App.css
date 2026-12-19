@@ -64,3 +64,28 @@ input, select, textarea { width: 100%; padding: 12px 14px; border: 1px solid var
   .category-filter { width: 100%; }
 }
 
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.suggestions span {
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+.suggestion-chip {
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  background: transparent;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.suggestion-chip:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
