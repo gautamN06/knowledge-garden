@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import "./App.css";
 import { findRelevant, embedMissing, findRelated } from "./search";
 import { SAMPLE_NOTES } from "./sampleNotes";
+import Insights from './Insights'
 
 const STORAGE_KEY = "knowledge-garden-entries";
 
@@ -338,6 +339,12 @@ function App() {
           >
             <span>💬</span> Ask Your Garden
           </button>
+          <button 
+            className={activePage === 'insights' ? 'nav-item active' : 'nav-team'}
+            onClick={() => setActivePage('insights')}
+          >
+            <span>🧭</span> Insights 
+          </button>
         </nav>
 
         <div className="sidebar-bottom">
@@ -346,7 +353,9 @@ function App() {
       </aside>
 
       <main className="main-content">
-        {activePage === "garden" ? (
+        {activePage === "insights" ? (
+          <Insights getEntries={getSavedEntries} saveEntries={saveEntries} />
+        ) : activePage === 'garden' ? (
           <>
             <header className="page-header">
               <div>

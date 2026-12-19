@@ -114,3 +114,78 @@ input, select, textarea { width: 100%; padding: 12px 14px; border: 1px solid var
   font-size: inherit;
 }
 
+.insight-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0 24px;
+  font-size: 0.9rem;
+}
+
+.insight-controls input[type='range'] {
+  width: 180px;
+}
+
+.group-notes {
+  margin: 12px 0 0;
+  padding-left: 18px;
+}
+
+.group-category {
+  margin-left: 6px;
+  font-size: 0.8rem;
+  opacity: 0.6;
+}
+
+.standalone {
+  margin-top: 32px;
+}
+
+.slider-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 220px;
+}
+
+.slider-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+.slider-block input[type='range'] {
+  width: 100%;
+}
+
+.insight-summary {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.theme-summary {
+  margin: 6px 0 0;
+  font-size: 0.95rem;
+}
+
+.level-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.level-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.level-hint {
+  flex-basis: 100%;
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
