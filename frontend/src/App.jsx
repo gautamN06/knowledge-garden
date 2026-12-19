@@ -230,12 +230,17 @@ function App() {
       })
 
       if (!response.ok) {
-        throw new Error(
-          response.status === 404
-            ? 'The chat API is not set up yet. Your saved entries still work.'
-            : 'Could not get a response from the AI. Check your API setup.'
-        )
+        let message = 'Something went wrong getting an answer. Please try again.'
+
+        if (response.status == 404) {
+          message = 'The chat API is not set up yet. Your saved entries still work.'
+        } else if (response.status == 429) {
+          message = "You're asking a lot of questions. Give it a minute and try again."
+        }
+
+        throw new Error(message)
       }
+
 
       const data = await response.json()
 
