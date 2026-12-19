@@ -1,0 +1,1822 @@
+[
+  {
+    "id": "q01",
+    "type": "gist",
+    "question": "Which story has a government that edits the past and strips down language so dissent can't even be voiced?",
+    "answer": "n01",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.1145000000001346
+      },
+      "bm25": {
+        "rank": null,
+        "ms": 0.1856999999999971
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 427.62789999999995
+      },
+      "hybrid": {
+        "rank": 18,
+        "ms": 427.7428
+      }
+    },
+    "embeddingTop": "1984",
+    "bm25Top": "Sunk cost fallacy"
+  },
+  {
+    "id": "q02",
+    "type": "gist",
+    "question": "Which book shows a society pacified by happiness drugs and a rigid class system instead of threats?",
+    "answer": "n02",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.026099999999814827
+      },
+      "bm25": {
+        "rank": 5,
+        "ms": 0.09740000000010696
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 138.02379999999994
+      },
+      "hybrid": {
+        "rank": 2,
+        "ms": 138.04329999999982
+      }
+    },
+    "embeddingTop": "Brave New World",
+    "bm25Top": "Black Mirror"
+  },
+  {
+    "id": "q03",
+    "type": "keyword",
+    "question": "Guy Montag firemen",
+    "answer": "n03",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.022200000000111686
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.053800000000137516
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 921.2846
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 921.3157999999999
+      }
+    },
+    "embeddingTop": "Fahrenheit 451",
+    "bm25Top": "Fahrenheit 451"
+  },
+  {
+    "id": "q04",
+    "type": "gist",
+    "question": "Which novel is narrated by a woman under a religious dictatorship that treats fertile women as breeders?",
+    "answer": "n04",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.043800000000373984
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.08220000000028449
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 181.60609999999997
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 181.72720000000027
+      }
+    },
+    "embeddingTop": "The Handmaid's Tale",
+    "bm25Top": "The Handmaid's Tale"
+  },
+  {
+    "id": "q05",
+    "type": "detail",
+    "question": "What is the spaceship called that the narrator builds in the dystopia where citizens go by numbers?",
+    "answer": "n05",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.0670999999997548
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.12549999999964712
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 766.2498999999998
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 766.2924999999996
+      }
+    },
+    "embeddingTop": "We",
+    "bm25Top": "We"
+  },
+  {
+    "id": "q06",
+    "type": "detail",
+    "question": "Where was the emperor when he wrote his private journal of Stoic advice?",
+    "answer": "n06",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.05949999999984357
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.10360000000036962
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 418.5268000000001
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 418.5733
+      }
+    },
+    "embeddingTop": "Marcus Aurelius",
+    "bm25Top": "Marcus Aurelius"
+  },
+  {
+    "id": "q07",
+    "type": "gist",
+    "question": "Which adviser to a Roman ruler wrote letters saying we squander our time rather than lacking it?",
+    "answer": "n07",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.06719999999995707
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.14969999999993888
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 159.7206000000001
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 159.766900000001
+      }
+    },
+    "embeddingTop": "Seneca",
+    "bm25Top": "Seneca"
+  },
+  {
+    "id": "q08",
+    "type": "gist",
+    "question": "Which teacher, once enslaved, divided the world into what we control and what we don't?",
+    "answer": "n08",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.06869999999980791
+      },
+      "bm25": {
+        "rank": 6,
+        "ms": 0.12509999999929278
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 198.29939999999988
+      },
+      "hybrid": {
+        "rank": 3,
+        "ms": 198.34370000000035
+      }
+    },
+    "embeddingTop": "Epictetus",
+    "bm25Top": "Grave of the Fireflies"
+  },
+  {
+    "id": "q09",
+    "type": "gist",
+    "question": "Who believed the best life is calm and free of pain, and that dreading death makes no sense?",
+    "answer": "n09",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.0786999999991167
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.14750000000003638
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 384.02270000000044
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 384.09780000000046
+      }
+    },
+    "embeddingTop": "Epicurus",
+    "bm25Top": "Epicurus"
+  },
+  {
+    "id": "q10",
+    "type": "gist",
+    "question": "Which thinker supposedly lived in a barrel and told a conqueror to move out of his light?",
+    "answer": "n10",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.09280000000035216
+      },
+      "bm25": {
+        "rank": 5,
+        "ms": 0.13870000000042637
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 148.17489999999998
+      },
+      "hybrid": {
+        "rank": 2,
+        "ms": 148.22310000000016
+      }
+    },
+    "embeddingTop": "Diogenes",
+    "bm25Top": "Seneca"
+  },
+  {
+    "id": "q11",
+    "type": "gist",
+    "question": "Who wrote a procedure for a never-finished mechanical computer and realized such machines could handle more than arithmetic?",
+    "answer": "n11",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.05850000000009459
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.16129999999975553
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 169.82520000000022
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 169.86549999999988
+      }
+    },
+    "embeddingTop": "Ada Lovelace",
+    "bm25Top": "Ada Lovelace"
+  },
+  {
+    "id": "q12",
+    "type": "keyword",
+    "question": "Turing Enigma Bletchley",
+    "answer": "n12",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.0816000000004351
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.08449999999993452
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 147.1274000000003
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 147.16390000000047
+      }
+    },
+    "embeddingTop": "Alan Turing",
+    "bm25Top": "Alan Turing"
+  },
+  {
+    "id": "q13",
+    "type": "gist",
+    "question": "Which woman pushed for English-like programming and is linked to calling glitches bugs?",
+    "answer": "n13",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.05629999999928259
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.13149999999950523
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 226.91939999999977
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 226.98529999999937
+      }
+    },
+    "embeddingTop": "Grace Hopper",
+    "bm25Top": "Grace Hopper"
+  },
+  {
+    "id": "q14",
+    "type": "gist",
+    "question": "Who showed how to measure information and how far a message can be squeezed when sent over a noisy line?",
+    "answer": "n14",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.07459999999991851
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.18099999999958527
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 454.97600000000057
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 455.03909999999996
+      }
+    },
+    "embeddingTop": "Claude Shannon",
+    "bm25Top": "Claude Shannon"
+  },
+  {
+    "id": "q15",
+    "type": "detail",
+    "question": "Which alarm number almost derailed the first moon landing descent?",
+    "answer": "n15",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.07529999999951542
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.16640000000006694
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 143.15360000000055
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 143.21619999999984
+      }
+    },
+    "embeddingTop": "Margaret Hamilton",
+    "bm25Top": "Margaret Hamilton"
+  },
+  {
+    "id": "q16",
+    "type": "detail",
+    "question": "What is the extraterrestrial language called that the language expert studies?",
+    "answer": "n16",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.07330000000001746
+      },
+      "bm25": {
+        "rank": 4,
+        "ms": 0.13649999999961437
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 140.34519999999975
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 140.40970000000016
+      }
+    },
+    "embeddingTop": "Arrival",
+    "bm25Top": "We"
+  },
+  {
+    "id": "q17",
+    "type": "gist",
+    "question": "In which film does a detective use an empathy-measuring interview to spot artificial people?",
+    "answer": "n17",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.08440000000064174
+      },
+      "bm25": {
+        "rank": 5,
+        "ms": 0.1734999999998763
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 142.5512000000008
+      },
+      "hybrid": {
+        "rank": 2,
+        "ms": 142.6172000000006
+      }
+    },
+    "embeddingTop": "Blade Runner",
+    "bm25Top": "Disco Elysium"
+  },
+  {
+    "id": "q18",
+    "type": "detail",
+    "question": "How many Earth years pass per hour on the planet near the black hole?",
+    "answer": "n18",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.07879999999931897
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.2073999999993248
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 129.51560000000063
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 129.58180000000084
+      }
+    },
+    "embeddingTop": "Interstellar",
+    "bm25Top": "Interstellar"
+  },
+  {
+    "id": "q19",
+    "type": "gist",
+    "question": "Which movie has a visiting coder evaluating a humanoid robot for genuine awareness?",
+    "answer": "n19",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.07179999999971187
+      },
+      "bm25": {
+        "rank": 2,
+        "ms": 0.18289999999979045
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 168.7547999999997
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 168.8186999999998
+      }
+    },
+    "embeddingTop": "Ex Machina",
+    "bm25Top": "Zindagi Na Milegi Dobara"
+  },
+  {
+    "id": "q20",
+    "type": "gist",
+    "question": "Which story is about a man who fakes being a genetically engineered person to reach space?",
+    "answer": "n20",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.0702000000001135
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.20690000000013242
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 179.75670000000082
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 179.82540000000063
+      }
+    },
+    "embeddingTop": "Gattaca",
+    "bm25Top": "Gattaca"
+  },
+  {
+    "id": "q21",
+    "type": "keyword",
+    "question": "Yubaba bathhouse",
+    "answer": "n21",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.07700000000022555
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.14139999999952124
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 155.1238000000003
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 155.1773000000003
+      }
+    },
+    "embeddingTop": "Spirited Away",
+    "bm25Top": "Spirited Away"
+  },
+  {
+    "id": "q22",
+    "type": "detail",
+    "question": "What is the iron-producing settlement called in the film with the wolf-raised girl?",
+    "answer": "n22",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.06930000000011205
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.16150000000016007
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 141.39899999999943
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 141.45589999999902
+      }
+    },
+    "embeddingTop": "Princess Mononoke",
+    "bm25Top": "Princess Mononoke"
+  },
+  {
+    "id": "q23",
+    "type": "gist",
+    "question": "Which gentle animated film follows two girls and a large furry creature while their mother is ill?",
+    "answer": "n23",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.09930000000076689
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.1937000000007174
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 204.51260000000002
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 204.5698999999995
+      }
+    },
+    "embeddingTop": "My Neighbor Totoro",
+    "bm25Top": "My Neighbor Totoro"
+  },
+  {
+    "id": "q24",
+    "type": "gist",
+    "question": "Which animated film follows a brother and little sister trying to survive as a war in the Pacific ends?",
+    "answer": "n24",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.10120000000006257
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.18469999999979336
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 176.1943000000001
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 176.2530999999999
+      }
+    },
+    "embeddingTop": "Grave of the Fireflies",
+    "bm25Top": "Grave of the Fireflies"
+  },
+  {
+    "id": "q25",
+    "type": "detail",
+    "question": "Which fire creature powers the wizard's walking home?",
+    "answer": "n25",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.07530000000042492
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.1720000000004802
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 137.98619999999937
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 138.04789999999957
+      }
+    },
+    "embeddingTop": "Howl's Moving Castle",
+    "bm25Top": "Howl's Moving Castle"
+  },
+  {
+    "id": "q26",
+    "type": "gist",
+    "question": "What study technique schedules reviews at longer and longer gaps to beat last-minute memorizing?",
+    "answer": "n26",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.07049999999981083
+      },
+      "bm25": {
+        "rank": 2,
+        "ms": 0.17000000000007276
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 167.78450000000066
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 167.83230000000094
+      }
+    },
+    "embeddingTop": "Spaced repetition",
+    "bm25Top": "Feynman technique"
+  },
+  {
+    "id": "q27",
+    "type": "gist",
+    "question": "Why is pulling an answer out of your head stronger than looking over your notes again?",
+    "answer": "n27",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.05739999999968859
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.1981000000005224
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 207.92609999999968
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 207.98309999999947
+      }
+    },
+    "embeddingTop": "Active recall",
+    "bm25Top": "Active recall"
+  },
+  {
+    "id": "q28",
+    "type": "gist",
+    "question": "Which study approach shuffles different problem types together even though it feels less efficient?",
+    "answer": "n28",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.06989999999950669
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.14220000000022992
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 171.35319999999956
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 171.40959999999995
+      }
+    },
+    "embeddingTop": "Interleaving",
+    "bm25Top": "Interleaving"
+  },
+  {
+    "id": "q29",
+    "type": "gist",
+    "question": "Whose experiments with meaningless letter strings showed how quickly we lose newly learned material?",
+    "answer": "n29",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.06340000000000146
+      },
+      "bm25": {
+        "rank": 5,
+        "ms": 0.11950000000069849
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 256.3045999999995
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 256.3608999999997
+      }
+    },
+    "embeddingTop": "Forgetting curve",
+    "bm25Top": "We"
+  },
+  {
+    "id": "q30",
+    "type": "gist",
+    "question": "Which method finds the holes in your understanding by teaching the topic in simple words?",
+    "answer": "n30",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.06970000000001164
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.136000000000422
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 153.15269999999873
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 153.2096999999976
+      }
+    },
+    "embeddingTop": "Feynman technique",
+    "bm25Top": "Feynman technique"
+  },
+  {
+    "id": "q31",
+    "type": "gist",
+    "question": "Why does picking one option really cost you the next best thing you could have done?",
+    "answer": "n31",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.06799999999930151
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.15129999999953725
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 192.0049999999992
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 192.0648999999994
+      }
+    },
+    "embeddingTop": "Opportunity cost",
+    "bm25Top": "Opportunity cost"
+  },
+  {
+    "id": "q32",
+    "type": "gist",
+    "question": "Why shouldn't money you've already spent and can't recover affect whether you keep going with a failing project?",
+    "answer": "n32",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.06700000000091677
+      },
+      "bm25": {
+        "rank": 3,
+        "ms": 0.15600000000085856
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 168.23530000000028
+      },
+      "hybrid": {
+        "rank": 2,
+        "ms": 168.29420000000027
+      }
+    },
+    "embeddingTop": "Sunk cost fallacy",
+    "bm25Top": "Opportunity cost"
+  },
+  {
+    "id": "q33",
+    "type": "gist",
+    "question": "Why does it make sense for a nation that's better at everything to still trade with a weaker one?",
+    "answer": "n33",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.07050000000162981
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.16039999999884458
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 182.21199999999953
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 182.24109999999928
+      }
+    },
+    "embeddingTop": "Comparative advantage",
+    "bm25Top": "Comparative advantage"
+  },
+  {
+    "id": "q34",
+    "type": "gist",
+    "question": "Why does a shared meadow or fishing ground tend to get overexploited when nobody owns it?",
+    "answer": "n34",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.04610000000138825
+      },
+      "bm25": {
+        "rank": null,
+        "ms": 0.05409999999938009
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 499.91959999999926
+      },
+      "hybrid": {
+        "rank": 6,
+        "ms": 499.9804000000004
+      }
+    },
+    "embeddingTop": "Tragedy of the commons",
+    "bm25Top": "Race conditions"
+  },
+  {
+    "id": "q35",
+    "type": "gist",
+    "question": "Why do social platforms and telecom services get harder to challenge as their user base grows?",
+    "answer": "n35",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.07309999999961292
+      },
+      "bm25": {
+        "rank": 9,
+        "ms": 0.14279999999962456
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 153.8191999999999
+      },
+      "hybrid": {
+        "rank": 2,
+        "ms": 153.8760000000002
+      }
+    },
+    "embeddingTop": "Network effects",
+    "bm25Top": "Big-O notation"
+  },
+  {
+    "id": "q36",
+    "type": "detail",
+    "question": "What happens if a self-referencing routine has no stopping condition?",
+    "answer": "n36",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.0694999999996071
+      },
+      "bm25": {
+        "rank": null,
+        "ms": 0.10679999999956635
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 191.1740000000009
+      },
+      "hybrid": {
+        "rank": 9,
+        "ms": 191.23279999999977
+      }
+    },
+    "embeddingTop": "Recursion",
+    "bm25Top": "Race conditions"
+  },
+  {
+    "id": "q37",
+    "type": "keyword",
+    "question": "Big-O binary search",
+    "answer": "n37",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.0738999999994121
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.10059999999975844
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 192.2676999999985
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 192.3253999999979
+      }
+    },
+    "embeddingTop": "Big-O notation",
+    "bm25Top": "Big-O notation"
+  },
+  {
+    "id": "q38",
+    "type": "keyword",
+    "question": "hash function collisions",
+    "answer": "n38",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.11480000000119617
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.0941000000002532
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 143.19830000000002
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 143.2502999999997
+      }
+    },
+    "embeddingTop": "Hash tables",
+    "bm25Top": "Hash tables"
+  },
+  {
+    "id": "q39",
+    "type": "detail",
+    "question": "Which programming language avoids automatic memory cleanup by checking ownership at compile time?",
+    "answer": "n39",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.06979999999930442
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.1451999999990221
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 201.60360000000037
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 201.77239999999983
+      }
+    },
+    "embeddingTop": "Garbage collection",
+    "bm25Top": "Garbage collection"
+  },
+  {
+    "id": "q40",
+    "type": "gist",
+    "question": "What bug appears when the outcome of concurrent operations depends on who finishes first?",
+    "answer": "n40",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.07920000000012806
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.1507000000001426
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 206.26350000000093
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 206.32840000000215
+      }
+    },
+    "embeddingTop": "Race conditions",
+    "bm25Top": "Race conditions"
+  },
+  {
+    "id": "q41",
+    "type": "keyword",
+    "question": "Hallownest",
+    "answer": "n41",
+    "methods": {
+      "substring": {
+        "rank": 1,
+        "ms": 0.14550000000053842
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.10790000000088185
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 154.82639999999992
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 154.8824999999997
+      }
+    },
+    "embeddingTop": "Hollow Knight",
+    "bm25Top": "Hollow Knight"
+  },
+  {
+    "id": "q42",
+    "type": "detail",
+    "question": "What feature in the mountain-climbing platformer lets players change how hard it is?",
+    "answer": "n42",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.07090000000061991
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.12160000000039872
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 133.99309999999969
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 134.01649999999972
+      }
+    },
+    "embeddingTop": "Celeste",
+    "bm25Top": "Celeste"
+  },
+  {
+    "id": "q43",
+    "type": "keyword",
+    "question": "Pelican Town farm",
+    "answer": "n43",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.03269999999974971
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.03360000000066066
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 163.40890000000036
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 163.46410000000105
+      }
+    },
+    "embeddingTop": "Stardew Valley",
+    "bm25Top": "Stardew Valley"
+  },
+  {
+    "id": "q44",
+    "type": "keyword",
+    "question": "GLaDOS",
+    "answer": "n44",
+    "methods": {
+      "substring": {
+        "rank": 1,
+        "ms": 0.10199999999895226
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.07569999999941501
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 167.98029999999926
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 168.03409999999894
+      }
+    },
+    "embeddingTop": "Portal 2",
+    "bm25Top": "Portal 2"
+  },
+  {
+    "id": "q45",
+    "type": "keyword",
+    "question": "Revachol",
+    "answer": "n45",
+    "methods": {
+      "substring": {
+        "rank": 1,
+        "ms": 0.11669999999867287
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.15420000000085565
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 139.86259999999857
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 139.91469999999754
+      }
+    },
+    "embeddingTop": "Disco Elysium",
+    "bm25Top": "Disco Elysium"
+  },
+  {
+    "id": "q46",
+    "type": "gist",
+    "question": "Which series is about a teacher who turns to illegal drug manufacturing after a terminal illness?",
+    "answer": "n46",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.06390000000101281
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.16780000000107975
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 126.9348000000009
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 126.95629999999983
+      }
+    },
+    "embeddingTop": "Breaking Bad",
+    "bm25Top": "Breaking Bad"
+  },
+  {
+    "id": "q47",
+    "type": "gist",
+    "question": "Which series examines a city's institutions, from the docks to the newsroom, through a long crime saga?",
+    "answer": "n47",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.02569999999832362
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.06790000000000873
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 140.41270000000077
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 140.46759999999995
+      }
+    },
+    "embeddingTop": "The Wire",
+    "bm25Top": "The Wire"
+  },
+  {
+    "id": "q48",
+    "type": "detail",
+    "question": "Who tries to contain the reactor catastrophe in the HBO series?",
+    "answer": "n48",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.08479999999872234
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.1124999999992724
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 133.74189999999908
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 133.79249999999956
+      }
+    },
+    "embeddingTop": "Chernobyl",
+    "bm25Top": "Chernobyl"
+  },
+  {
+    "id": "q49",
+    "type": "gist",
+    "question": "Which show has standalone stories about technology gone wrong, including a surprisingly hopeful one?",
+    "answer": "n49",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.06469999999899301
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.1463000000003376
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 169.48689999999988
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 169.54659999999967
+      }
+    },
+    "embeddingTop": "Black Mirror",
+    "bm25Top": "Black Mirror"
+  },
+  {
+    "id": "q50",
+    "type": "keyword",
+    "question": "Lumon innie",
+    "answer": "n50",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.10350000000107684
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.11099999999896681
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 155.8144999999986
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 155.85229999999865
+      }
+    },
+    "embeddingTop": "Severance",
+    "bm25Top": "Severance"
+  },
+  {
+    "id": "q51",
+    "type": "holdout",
+    "question": "What prediction did I make about the next events in Crime and Punishment?",
+    "answer": "n51",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.055399999999281135
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.11599999999998545
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 163.60459999999875
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 163.72299999999996
+      }
+    },
+    "embeddingTop": "Crime and Punishment",
+    "bm25Top": "Crime and Punishment"
+  },
+  {
+    "id": "q52",
+    "type": "holdout",
+    "question": "What about Sword of Kaigen made me like it so much?",
+    "answer": "n52",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.06660000000010768
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.13760000000002037
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 182.242400000001
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 182.3633000000027
+      }
+    },
+    "embeddingTop": "The Sword of Kaigen",
+    "bm25Top": "The Sword of Kaigen"
+  },
+  {
+    "id": "q53",
+    "type": "holdout",
+    "question": "What was the thing that hooked me into Project Hail Mary?",
+    "answer": "n53",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.07579999999870779
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.1521999999986292
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 193.41539999999986
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 193.46680000000015
+      }
+    },
+    "embeddingTop": "Project Hail Mary",
+    "bm25Top": "Project Hail Mary"
+  },
+  {
+    "id": "q54",
+    "type": "holdout",
+    "question": "What is a criticism I have of Breaking Bad?",
+    "answer": "n54",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.06559999999990396
+      },
+      "bm25": {
+        "rank": 2,
+        "ms": 0.10260000000016589
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 358.45180000000073
+      },
+      "hybrid": {
+        "rank": 2,
+        "ms": 358.5019000000011
+      }
+    },
+    "embeddingTop": "Breaking Bad",
+    "bm25Top": "Breaking Bad"
+  },
+  {
+    "id": "q55",
+    "type": "holdout",
+    "question": "Who is my favorite Naruto character?",
+    "answer": "n55",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.07280000000173459
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.1367000000009284
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 154.1852999999992
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 154.22689999999966
+      }
+    },
+    "embeddingTop": "Naruto",
+    "bm25Top": "Naruto"
+  },
+  {
+    "id": "q56",
+    "type": "holdout",
+    "question": "Who is my favorite One Piece character and what particularly did I like about this character?",
+    "answer": "n56",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.056300000000192085
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.17040000000088185
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 174.52160000000003
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 174.54180000000088
+      }
+    },
+    "embeddingTop": "One Piece",
+    "bm25Top": "One Piece"
+  },
+  {
+    "id": "q57",
+    "type": "holdout",
+    "question": "What do I like about Rocket League the most?",
+    "answer": "n57",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.028599999999642023
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.06060000000070431
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 192.4994000000006
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 192.54910000000018
+      }
+    },
+    "embeddingTop": "Rocket League",
+    "bm25Top": "Rocket League"
+  },
+  {
+    "id": "q58",
+    "type": "holdout",
+    "question": "How do I feel about the gameplay of GTA 6?",
+    "answer": "n58",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.08070000000043365
+      },
+      "bm25": {
+        "rank": null,
+        "ms": 0.1504000000004453
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 221.42000000000007
+      },
+      "hybrid": {
+        "rank": 15,
+        "ms": 221.47070000000167
+      }
+    },
+    "embeddingTop": "GTA6",
+    "bm25Top": "Interleaving"
+  },
+  {
+    "id": "q59",
+    "type": "holdout",
+    "question": "Who are my favorite characters from Red Dead Redemption 2?",
+    "answer": "n59",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.07340000000112923
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.21570000000065193
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 199.8836999999985
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 199.93429999999717
+      }
+    },
+    "embeddingTop": "Red Dead Redemption 2",
+    "bm25Top": "Red Dead Redemption 2"
+  },
+  {
+    "id": "q60",
+    "type": "holdout",
+    "question": "What is the story of Zindagi Na Milegi Dobara about?",
+    "answer": "n60",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.07549999999901047
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.11199999999917054
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 185.82170000000042
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 185.8731000000007
+      }
+    },
+    "embeddingTop": "Zindagi Na Milegi Dobara",
+    "bm25Top": "Zindagi Na Milegi Dobara"
+  },
+  {
+    "id": "q61",
+    "type": "holdout-no-title",
+    "question": "In which book am I guessing that there will be a crime related to an in-law?",
+    "answer": "n51",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.08630000000084692
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.11039999999957217
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 159.89240000000063
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 159.9436999999998
+      }
+    },
+    "embeddingTop": "Crime and Punishment",
+    "bm25Top": "Crime and Punishment"
+  },
+  {
+    "id": "q62",
+    "type": "holdout-no-title",
+    "question": "What book had an amazing main character and felt like an anime to me?",
+    "answer": "n52",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.07010000000082073
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.14469999999892025
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 180.8138999999992
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 180.86539999999877
+      }
+    },
+    "embeddingTop": "The Sword of Kaigen",
+    "bm25Top": "The Sword of Kaigen"
+  },
+  {
+    "id": "q63",
+    "type": "holdout-no-title",
+    "question": "Which book surprised me with its ending?",
+    "answer": "n53",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.07099999999991269
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.10659999999916181
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 176.2417000000005
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 176.29249999999956
+      }
+    },
+    "embeddingTop": "Project Hail Mary",
+    "bm25Top": "Project Hail Mary"
+  },
+  {
+    "id": "q64",
+    "type": "holdout-no-title",
+    "question": "Which popular show was I enjoying at first but find repetitive later?",
+    "answer": "n54",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.07070000000021537
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.1209000000017113
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 191.08480000000054
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 191.13700000000063
+      }
+    },
+    "embeddingTop": "Breaking Bad",
+    "bm25Top": "Breaking Bad"
+  },
+  {
+    "id": "q65",
+    "type": "holdout-no-title",
+    "question": "What show from my childhood shaped what I like to watch now?",
+    "answer": "n55",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.06990000000041618
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.13080000000081782
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 229.8752000000004
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 229.9286000000011
+      }
+    },
+    "embeddingTop": "Naruto",
+    "bm25Top": "Naruto"
+  },
+  {
+    "id": "q66",
+    "type": "holdout-no-title",
+    "question": "Which series has a favorite character of mine because of her sad backstory?",
+    "answer": "n56",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.06970000000001164
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.1312999999991007
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 175.78889999999956
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 175.83829999999944
+      }
+    },
+    "embeddingTop": "One Piece",
+    "bm25Top": "One Piece"
+  },
+  {
+    "id": "q67",
+    "type": "holdout-no-title",
+    "question": "Which car game about playing a sport did I love playing with friends?",
+    "answer": "n57",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.07029999999940628
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.12509999999929278
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 188.46839999999975
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 188.51980000000003
+      }
+    },
+    "embeddingTop": "Rocket League",
+    "bm25Top": "Rocket League"
+  },
+  {
+    "id": "q68",
+    "type": "holdout-no-title",
+    "question": "Which game showcased an amazing indepth world despite its lakcluster story?",
+    "answer": "n58",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.06849999999940337
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.12190000000009604
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 202.7468000000008
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 202.78789999999935
+      }
+    },
+    "embeddingTop": "GTA6",
+    "bm25Top": "GTA6"
+  },
+  {
+    "id": "q69",
+    "type": "holdout-no-title",
+    "question": "What was my favorite game that I played in January and why?",
+    "answer": "n59",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.05670000000100117
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.09070000000065193
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 208.43860000000132
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 208.4887000000017
+      }
+    },
+    "embeddingTop": "Red Dead Redemption 2",
+    "bm25Top": "Red Dead Redemption 2"
+  },
+  {
+    "id": "q70",
+    "type": "holdout-no-title",
+    "question": "Why did I like the movie about three friends in different parts of their lives?",
+    "answer": "n60",
+    "methods": {
+      "substring": {
+        "rank": null,
+        "ms": 0.07140000000072177
+      },
+      "bm25": {
+        "rank": 1,
+        "ms": 0.14439999999922293
+      },
+      "embeddings": {
+        "rank": 1,
+        "ms": 181.4287000000004
+      },
+      "hybrid": {
+        "rank": 1,
+        "ms": 181.60460000000057
+      }
+    },
+    "embeddingTop": "Zindagi Na Milegi Dobara",
+    "bm25Top": "Zindagi Na Milegi Dobara"
+  }
+]
