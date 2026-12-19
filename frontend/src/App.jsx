@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 import { findRelevant } from './search'
+import { SAMPLE_NOTES } from './sampleNotes'
 
 const STORAGE_KEY = 'knowledge-garden-entries'
 
@@ -125,6 +126,25 @@ function App() {
       setEntries(filterEntries(updatedEntries, search, category))
     } catch {
       alert('Could not delete entry. Please try again.')
+    }
+  }
+
+    function handleLoadSamples() {
+    try {
+      const savedEntries = getSavedEntries()
+      const existingTitles = new Set(
+        savedEntries.map((entry) => entry.title.toLowerCase())
+      )
+
+      const newOnes = SAMPLE_NOTES.filter(
+        (note) => !existingTitles.has(note.title.toLowerCase())
+      )
+
+      const updatedEntries = [...savedEntries, ...newOnes]
+      saveEntries(updatedEntries)
+      setEntries(filterEntries(updatedEntries, search, category))
+    } catch {
+      setError('Could not load sample notes.')
     }
   }
 
@@ -380,6 +400,14 @@ function App() {
                     onClick={() => setShowForm(true)}
                   >
                     + Add Your First Entry
+                  </button>
+                )}
+                {!search && !category && (
+                  <button
+                    className="secondary-button"
+                    onClick={handleLoadSamples}
+                  >
+                    Load sample notes
                   </button>
                 )}
               </div>
