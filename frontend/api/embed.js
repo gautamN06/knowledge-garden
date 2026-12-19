@@ -15,7 +15,6 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Send 1-50 texts of up to 8000 characters.' })
   }
 
-  console.log('Key ends in:', process.env.OPENAI_API_KEY?.slice(-4))
 
   try {
     const response = await fetch('https://api.openai.com/v1/embeddings', {
