@@ -3,6 +3,8 @@ import "./App.css";
 import { findRelevant, embedMissing, findRelated } from "./search";
 import { SAMPLE_NOTES } from "./sampleNotes";
 import Insights from './Insights'
+import { getReflections, saveReflections} from "./sampleReflections";
+
 
 const STORAGE_KEY = "knowledge-garden-entries";
 
@@ -41,6 +43,9 @@ const SUGGESTED_QUESTIONS = [
 ];
 
 function App() {
+
+  const [demoMode, setDemoMode] = useState(false);
+
   const [entries, setEntries] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -340,7 +345,7 @@ function App() {
             <span>💬</span> Ask Your Garden
           </button>
           <button 
-            className={activePage === 'insights' ? 'nav-item active' : 'nav-team'}
+            className={activePage === 'insights' ? 'nav-item active' : 'nav-item'}
             onClick={() => setActivePage('insights')}
           >
             <span>🧭</span> Insights 
@@ -354,7 +359,16 @@ function App() {
 
       <main className="main-content">
         {activePage === "insights" ? (
-          <Insights getEntries={getSavedEntries} saveEntries={saveEntries} />
+          <>
+            <button className="secondary-button" onClick={() => setDemoMode(!demoMode)}>
+              {demoMode ? "Back to my notes" : "Try student reflections demo"}
+            </button>
+            <Insights
+              key={demoMode ? "demo" : "mine"}
+              getEntries={demoMode ? getReflections : getSavedEntries}
+              saveEntries={demoMode ? saveReflections : saveEntries}
+            />
+          </>
         ) : activePage === 'garden' ? (
           <>
             <header className="page-header">

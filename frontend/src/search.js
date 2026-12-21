@@ -1,7 +1,10 @@
-// The text we embed for each note
+// The text we embed for each note.
+// Reflections use only the response, since their labels are all alike.
 export const entryText = (entry) =>
-  `${entry.title}\n${entry.category}\n${entry.notes}`.slice(0, 8000)
-
+  (entry.category === 'Reflection'
+    ? entry.notes
+    : `${entry.title}\n${entry.category}\n${entry.notes}`
+  ).slice(0, 8000)
 // similarity of two embeddings, higher = closer in meaning
 export function cosineSimilarity(a, b) {
   let dot = 0

@@ -28,9 +28,9 @@ const groupKey = (group) =>
     .join('|')
   
 const LEVELS = [
-  { label: 'Broad', value: 0.15 },
+  { label: 'Broad', value: 0.24 },
   { label: 'Balanced', value: 0.3 },
-  { label: 'Tight', value: 0.45 },
+  { label: 'Tight', value: 0.36 },
 ]
 
 export default function Insights({ getEntries, saveEntries }) {
@@ -187,13 +187,19 @@ export default function Insights({ getEntries, saveEntries }) {
                   <h2>{theme ? theme.name : `Theme ${index + 1}`}</h2>
                   {theme && <p className="theme-summary">{theme.summary}</p>}
                   <ul className="group-notes">
-                    {group.map((entry) => (
-                      <li key={entry.id}>
-                        {entry.title}{' '}
-                        <span className="group-category">{entry.category}</span>
-                      </li>
-                    ))}
-                  </ul>
+  {group.map((entry) => (
+    <li key={entry.id}>
+      {entry.category === 'Reflection' ? (
+        `“${entry.notes}”`
+      ) : (
+        <>
+          {entry.title}{' '}
+          <span className="group-category">{entry.category}</span>
+        </>
+      )}
+    </li>
+  ))}
+</ul>
                 </article>
               )
             })}
@@ -204,7 +210,9 @@ export default function Insights({ getEntries, saveEntries }) {
               <h2>On their own</h2>
               <p className="page-subtitle">
                 These notes don't closely match any others yet:{' '}
-                {standalone.map((entry) => entry.title).join(', ')}
+                {standalone.map((entry) =>
+                   entry.category === 'Reflection' ? `“${entry.notes}”` : entry.title
+                   ).join(', ')}
               </p>
             </div>
           )}
