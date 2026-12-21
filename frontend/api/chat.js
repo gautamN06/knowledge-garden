@@ -40,13 +40,14 @@ export default async function handler(req, res) {
     const conversation = history
       .filter(
         (item) =>
+          item &&
           ['user', 'assistant'].includes(item.role) &&
           typeof item.content === 'string'
       )
       .slice(-8)
       .map((item) => ({
         role: item.role,
-        content: item.content,
+        content: item.content.slice(0, 4000),
       }))
 
     const response = await fetch(
