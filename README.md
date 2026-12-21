@@ -38,10 +38,6 @@ these are small and easy tests so 100% isn't saying this is perfect but it works
 the test details are in eval/results.md
 
 
-## How I used AI in this project
-
-
-
 ## What needs to be improved  
 
 -grouping isn't perfect and misses some thing. 
