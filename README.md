@@ -1,66 +1,59 @@
-# Knowledge Garden
+## Knowledge Garden 
 
-The live demo: https://knowledge-garden-app.vercel.app
+Live demo: https://knowledge-garden-app.vercel.app
 
-A place to save notes on books, people, movies and ideas, then ask questions about them.
+It helps me keep track of my thoughts, kind of like a wikipedia for my brain. A work in progress, of course!
 
 
-## Retrieval eval
 
-I benchmarked how well each search method finds the right note for a question. The test set has 60 notes (50 AI-generated in 10 clusters of similar topics and 10 I wrote myself) and 70 questions: exact-term, paraphrased, and detail questions, plus 20 holdout questions I wrote about my own notes (10 that name the note and 10 that don't). The script is in `eval/`, and `eval/results.md` lists every miss.
+## If you wanna try it: 
 
-| Method | Top-1 | Top-3 | Mean latency |
-|---|---|---|---|
-| Substring match (the app's original search) | 4% | 4% | <1 ms |
-| BM25 keyword search | 79% | 84% | <1 ms |
-| Embeddings (`text-embedding-3-small`) | 100% | 100% | 214 ms |
-| BM25 + embeddings (rank fusion) | 84% | 94% | 214 ms |
+- Click "load sample notes" - then ask one of the suggest questions or something else based on the notes 
 
-Top-1 accuracy by question type:
+- Open insights and click "try student reflections demo". its grouping together made-up student responses into different themes. 
 
-| Question type | Word overlap with note | BM25 | Embeddings |
-|---|---|---|---|
-| Paraphrased (29) | 25% | 62% | 100% |
-| Exact terms (10) | 100% | 100% | 100% |
-| Detail (11) | 44% | 82% | 100% |
-| My questions, with title (10) | 61% | 80% | 100% |
-| My questions, no title (10) | 60% | 100% | 100% |
 
-What I learned:
-- On paraphrased questions, embeddings were right 29 of 29 times and BM25 62% of the time.
-- Keyword search broke on small differences like "GTA 6" vs the note title "GTA6". Embeddings didn't.
-- BM25 did as well as embeddings on the questions I wrote myself, because I reuse the same words I wrote in the note (about 60% overlap). Embeddings clearly win only when the wording changes.
-- Combining BM25 with embeddings did worse than embeddings alone here, because weak keyword rankings pulled good semantic matches down.
-- Embedding search adds roughly 0.2 seconds per search and costs about $0.0003 per 1,000 searches.
+## How it works 
 
-Limits: the test is small (60 notes, 70 questions) and most notes are short. Embeddings missed nothing, so the test can't show how much better they would be on harder data, and no misses in 70 questions is consistent with an error rate of up to about 4%. A harder test would need many more, closer-related notes and questions with no right answer.
+a note becomes an embedding (the text becomes numbers with same meaning)
+when asking a question, the app uses GPT-4.1-mini to find the 5 closest notes.
+Insights uses the same embeddings for grouping notes and names them as well 
 
-## How it works
+notes stay in your browser, no database or accounts just yet 
 
-1. Notes are saved in your browser (localStorage).
-2. Each new or edited note is turned into an embedding (`text-embedding-3-small`).
-3. Your question is embedded too, and the 5 closest notes are found with cosine similarity.
-4. Those notes are sent to `gpt-4.1-mini`, which answers using them.
 
-## Test results
+## Searching: How does it work?
 
-On 20 questions over 10 notes, the correct note ranked first 20 times with embedding search and 7 times with the earlier keyword matching. This is a small test with notes on fairly different topics.
+I tested it with 60 notes (50 AI-generated, 10 of my own) and 70 questions 
 
-## Run it locally
+| Method | Right note ranked first |
+|---|---|
+| Substring match (what I started with) | 4% |
+| Keyword search (BM25) | 79% |
+| Embeddings | 100% |
+| Both combined | 84% |
 
-Create `frontend/.env.local` containing `OPENAI_API_KEY=your-key`, then:
+these are small and easy tests so 100% isn't saying this is perfect but it works for this particular set of tests
 
-```
+the test details are in eval/results.md
+
+
+## How I used AI in this project
+
+
+
+## What needs to be improved  
+
+-grouping isn't perfect and misses some thing. 
+-the notes aren't backed up in any database 
+-i want longer form notes, or rather articles like on wikipedia (possible even images)
+
+
+## running this locally 
+
+Create frontend/.env.local with 'OPENAI_API_KEY=your-key', then:
+
 cd frontend
 npm install
 npx vercel dev
-```
 
-## Built with
-
-React, Vite, Vercel serverless functions and the OpenAI API. The `backend/` folder has a separate FastAPI and PostgreSQL version of the API, which the current frontend does not use.
-
-## Next improvements
-
-- Sync notes across devices with a database 
-- A larger test set with more similar notes
