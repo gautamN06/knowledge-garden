@@ -23,7 +23,7 @@ export function chunkNote(text, maxChars = 1500) {
                 chunks.push({ heading, text: curr })
                 curr = ''
             }
-            curr = curr ? `${curr}\n\n${p}`
+            curr = curr ? `${curr}\n\n${p}` : p 
         }
 
         if (curr) chunks.push({ heading, text: curr })

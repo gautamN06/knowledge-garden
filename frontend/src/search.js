@@ -1,3 +1,5 @@
+import { chunkNote } from './chunk.js'
+
 // The text we embed for each note.
 // Reflections use only the response, since their labels are all alike.
 export const entryText = (entry) =>
@@ -5,6 +7,18 @@ export const entryText = (entry) =>
     ? entry.notes
     : `${entry.title}\n${entry.category}\n${entry.notes}`
   ).slice(0, 8000)
+
+export const chunkTexts = (entry) => 
+  chunkNote(entry.notes).map((chunk) =>
+  (entry.category === 'Reflection'
+    ? chunk.text 
+    : [entry.title, entry.category, chunk.heading, chunk.text]
+    .filter(Boolean)
+    .join('\n')
+  ).slice(0, 8000)
+)
+
+
 // similarity of two embeddings, higher = closer in meaning
 export function cosineSimilarity(a, b) {
   let dot = 0
@@ -32,6 +46,8 @@ async function embed(texts) {
   return (await response.json()).embeddings
 }
 
+const round = (vector) => vector.map((x) => Math.round(x * 1e5) / 1e5)
+
 // Returns the notes closest in meaning to the question.
 // New or edited notes get embedded here, and `save` stores the result.
 export async function findRelevant(question, entries, save, limit = 5) {
@@ -49,23 +65,55 @@ export async function findRelevant(question, entries, save, limit = 5) {
     })
   }
 
-  if (stale.length > 0) save(entries)
+  //short notes dont need to be chunked because they are small 
+  const needsChunks = entries.filter((e) => {
+    const texts = chunkTexts(e)
+    return texts.length > 1 && e.chunkKey !== JSON.stringify(texts)
+  })
+
+  for (const entry of needsChunks) {
+    const texts = chunkTexts(entry)
+    const vectors = []
+    for (let i = 0; i < texts.length; i += 50) {
+      vectors.push(...(await embed(texts.slice(i, i+50))))
+    }
+    entry.chunkVectors = vectors.map(round)
+    entry.chunkKey = JSON.stringify(texts)
+  }
+
+  if (stale.length > 0 || needsChunks.length > 0) save(entries)
 
   const [questionVector] = await embed([question.slice(0, 8000)])
 
   return entries
-    .map((entry) => ({
-      entry,
-      score: cosineSimilarity(questionVector, entry.embedding),
-    }))
-    .sort((a, b) => b.score - a.score)
-    .slice(0, limit)
-    .map(({ entry: { id, title, category, notes } }) => ({
-      id,
-      title,
-      category,
-      notes,
-    }))
+    .map((entry) => {
+      const chunks = chunkNote(entry.notes)
+      const score = (vector) => cosineSimilarity(questionVector, vector)
+
+      if (chunks.length <= 1) {
+        return { entry, score: score(entry.embedding), text: entry.notes }
+      }
+
+      //keep the 2 best chunks in order of appearance 
+      const ranked = chunks 
+        .map((chunk, i) => ({ ...chunk, i, score: score(entry.chunkVectors[i]) }))
+        .sort((a, b) => b.score - a.score)
+      const text = ranked
+        .slice(0, 2)
+        .sort((a,b) => a.i -  b.i)
+        .map((c) => (c.heading ? `## ${c.heading}\n${c.text}`: c.text))
+        .join('\n\n')
+
+      return { entry, score: ranked[0].score, text }
+      })
+      .sort((a,b) => b.score - a.score) 
+      .slice(0, limit)
+      .map(({ entry: { id, title, category }, text }) => ({
+        id, 
+        title, 
+        category,
+        notes: text, 
+      }))
 }
 
 // embeds notes that are new and edited, saving them 
