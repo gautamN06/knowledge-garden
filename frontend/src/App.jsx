@@ -368,7 +368,7 @@ function App() {
 
       <main className="main-content">
         {activePage === "map" ? (
-          <GardenMap entries ={getSavedEntries()} />
+          <GardenMap entries ={getSavedEntries()} related={related}/>
         ) : activePage === "insights" ? (
           <>
             <button className="secondary-button" onClick={() => setDemoMode(!demoMode)}>
