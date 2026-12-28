@@ -3,6 +3,7 @@ import "./App.css";
 import { findRelevant, embedMissing, findRelated } from "./search";
 import { SAMPLE_NOTES } from "./sampleNotes";
 import Insights from './Insights'
+import ArticleView from "./ArticleView";
 import { getReflections, saveReflections} from "./sampleReflections";
 
 
@@ -82,6 +83,8 @@ function App() {
   const [savingEdit, setSavingEdit] = useState(false);
 
   const [openMenuId, setOpenMenuId] = useState(null);
+
+  const [openEntry, setOpenEntry] = useState(null);
 
   useEffect(() => {
     try {
@@ -369,6 +372,8 @@ function App() {
               saveEntries={demoMode ? saveReflections : saveEntries}
             />
           </>
+        ) : activePage === 'garden' && openEntry ? (
+          <ArticleView entry={openEntry} onBack={() => setOpenEntry(null)} />
         ) : activePage === 'garden' ? (
           <>
             <header className="page-header">
@@ -592,7 +597,11 @@ function App() {
                             )}
                           </div>
 
-                          <h2>{entry.title}</h2>
+                          <h2>
+                            <button className="related-link" onClick={() => setOpenEntry(entry)}>
+                              {entry.title}
+                            </button>
+                          </h2>
                           <p className="entry-notes">{entry.notes}</p>
 
                           {related[entry.id]?.length > 0 && (
