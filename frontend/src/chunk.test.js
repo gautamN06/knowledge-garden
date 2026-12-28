@@ -15,3 +15,9 @@ test('splits a note at headings', () => {
         { heading: 'Movies', text: 'I like Up.' },
     ])
 })
+
+test('splits one giant paragraph', () => {
+    const chunks = chunkNote('a'.repeat(5000))
+
+    expect(chunks.length).toBe(4)
+})

@@ -16,14 +16,19 @@ export function chunkNote(text, maxChars = 1500) {
 
         let curr = ''
         for (const paragraph of body.split(/\n\s*\n/)) {
-            const p = paragraph.trim()
-            if (!p) continue 
+            const full = paragraph.trim()
+            if (!full) continue 
 
-            if (curr && curr.length + p.length > maxChars) {
-                chunks.push({ heading, text: curr })
-                curr = ''
+            //cut the oversized paragraphs into maxchars pieces
+            for (let i = 0; i < full.length; i += maxChars) {
+                const p = full.slice(i, i + maxChars)
+
+                if (curr && curr.length + p.length > maxChars) {
+                    chunks.push({ heading, text: curr })
+                    curr = ''
+                }
+                curr = curr ? `${curr}\n\n${p}` : p 
             }
-            curr = curr ? `${curr}\n\n${p}` : p 
         }
 
         if (curr) chunks.push({ heading, text: curr })
