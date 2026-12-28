@@ -368,8 +368,15 @@ function App() {
 
       <main className="main-content">
         {openEntry ? (
-          <ArticleView entry={openEntry} onBack={() => setOpenEntry(null)}
-          backLabel={activePage === "map" ? "Back to map" : "Back to garden"} />
+          <ArticleView 
+          entry={openEntry} 
+          onBack={() => setOpenEntry(null)}
+          backLabel={activePage === "map" ? "Back to map" : "Back to garden"}
+          related={related[openEntry.id] || []}
+          onOpen={(item) => 
+            setOpenEntry(getSavedEntries().find((e) => e.id === item.id))
+          }
+          />
         ) : activePage === "map" ? (
           <GardenMap 
           entries ={getSavedEntries()} 
