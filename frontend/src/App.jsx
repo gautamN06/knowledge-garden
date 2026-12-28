@@ -5,7 +5,7 @@ import { SAMPLE_NOTES } from "./sampleNotes";
 import Insights from './Insights'
 import ArticleView from "./ArticleView";
 import { getReflections, saveReflections} from "./sampleReflections";
-
+import GardenMap from "./GardenMap";
 
 const STORAGE_KEY = "knowledge-garden-entries";
 
@@ -353,6 +353,12 @@ function App() {
           >
             <span>🧭</span> Insights 
           </button>
+          <button
+            className={activePage === "map" ? "nav-item active" : "nav-item"}
+            onClick={() => setActivePage("map")}
+          >
+            <span>🗺️</span> Garden Map
+          </button>
         </nav>
 
         <div className="sidebar-bottom">
@@ -361,7 +367,9 @@ function App() {
       </aside>
 
       <main className="main-content">
-        {activePage === "insights" ? (
+        {activePage === "map" ? (
+          <GardenMap entries ={getSavedEntries()} />
+        ) : activePage === "insights" ? (
           <>
             <button className="secondary-button" onClick={() => setDemoMode(!demoMode)}>
               {demoMode ? "Back to my notes" : "Try student reflections demo"}
