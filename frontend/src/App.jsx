@@ -367,8 +367,15 @@ function App() {
       </aside>
 
       <main className="main-content">
-        {activePage === "map" ? (
-          <GardenMap entries ={getSavedEntries()} related={related}/>
+        {openEntry ? (
+          <ArticleView entry={openEntry} onBack={() => setOpenEntry(null)}
+          backLabel={activePage === "map" ? "Back to map" : "Back to garden"} />
+        ) : activePage === "map" ? (
+          <GardenMap 
+          entries ={getSavedEntries()} 
+          related={related}
+          onOpen={setOpenEntry}
+          />
         ) : activePage === "insights" ? (
           <>
             <button className="secondary-button" onClick={() => setDemoMode(!demoMode)}>
@@ -380,8 +387,6 @@ function App() {
               saveEntries={demoMode ? saveReflections : saveEntries}
             />
           </>
-        ) : activePage === 'garden' && openEntry ? (
-          <ArticleView entry={openEntry} onBack={() => setOpenEntry(null)} />
         ) : activePage === 'garden' ? (
           <>
             <header className="page-header">
