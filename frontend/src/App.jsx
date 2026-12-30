@@ -4,13 +4,14 @@ import { embedMissing, findRelated } from "./search";
 import { SAMPLE_NOTES } from "./sampleNotes";
 import Insights from './Insights'
 import ArticleView from "./ArticleView";
-import { getReflections, saveReflections} from "./sampleReflections";
+import { getReflections, saveReflections } from "./sampleReflections";
 import GardenMap from "./GardenMap";
 import HomePage from "./HomePage";
 import { getSavedEntries, saveEntries, filterEntries } from "./storage";
 import Sidebar from "./Sidebar";
 import { useChat } from "./useChat";
 import ChatPage from "./ChatPage";
+import EntryCard from "./EntryCard";
 
 
 function App() {
@@ -35,18 +36,11 @@ function App() {
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState("");
 
-  const [editingEntry, setEditingEntry] = useState(null);
-  const [editTitle, setEditTitle] = useState("");
-  const [editCategory, setEditCategory] = useState("Book");
-  const [editNotes, setEditNotes] = useState("");
-  const [editError, setEditError] = useState("");
-  const [savingEdit, setSavingEdit] = useState(false);
-
   const [openMenuId, setOpenMenuId] = useState(null);
 
   const [openEntry, setOpenEntry] = useState(null);
 
-  const chat = useChat(); 
+  const chat = useChat();
 
   useEffect(() => {
     try {
@@ -178,57 +172,18 @@ function App() {
     }
   }
 
-  function startEditing(entry) {
-    setEditingEntry(entry);
-    setEditTitle(entry.title);
-    setEditCategory(entry.category);
-    setEditNotes(entry.notes);
-    setEditError("");
+  function saveEdit(id, changes) {
+    const updated = getSavedEntries().map((e) =>
+      e.id === id ? { ...e, ...changes } : e,
+    );
+    saveEntries(updated);
+    setEntries(filterEntries(updated, search, category));
+    setConnectionsTick((tick) => tick + 1);
   }
-
-  function cancelEditing() {
-    setEditingEntry(null);
-    setEditTitle("");
-    setEditCategory("Book");
-    setEditNotes("");
-    setEditError("");
-  }
-
-  function handleSaveEdit(event) {
-    event.preventDefault();
-    setSavingEdit(true);
-    setEditError("");
-
-    try {
-      const savedEntries = getSavedEntries();
-
-      const updatedEntries = savedEntries.map((entry) =>
-        entry.id === editingEntry.id
-          ? {
-              ...entry,
-              title: editTitle.trim(),
-              category: editCategory,
-              notes: editNotes.trim(),
-            }
-          : entry,
-      );
-
-      saveEntries(updatedEntries);
-      setEntries(filterEntries(updatedEntries, search, category));
-      setConnectionsTick((tick) => tick + 1);
-      cancelEditing();
-    } catch {
-      setEditError("Could not save changes. Please try again.");
-    } finally {
-      setSavingEdit(false);
-    }
-  }
-
 
   function goTo(page) {
     setActivePage(page);
     setShowForm(false);
-    cancelEditing();
     setOpenMenuId(null);
     setOpenEntry(null);
     setSearch("");
@@ -259,22 +214,22 @@ function App() {
       <Sidebar activePage={activePage} goTo={goTo} />
       <main className="main-content">
         {openEntry ? (
-          <ArticleView 
-          entry={openEntry} 
-          onBack={() => setOpenEntry(null)}
-          backLabel={activePage === "map" ? "Back to map" : "Back to garden"}
-          related={related[openEntry.id] || []}
-          onOpen={(item) => 
-            setOpenEntry(getSavedEntries().find((e) => e.id === item.id))
-          }
+          <ArticleView
+            entry={openEntry}
+            onBack={() => setOpenEntry(null)}
+            backLabel={activePage === "map" ? "Back to map" : "Back to garden"}
+            related={related[openEntry.id] || []}
+            onOpen={(item) =>
+              setOpenEntry(getSavedEntries().find((e) => e.id === item.id))
+            }
           />
         ) : activePage === "garden" ? (
           <HomePage entries={getSavedEntries()} onOpen={setOpenEntry} onWrite={startWriting} />
         ) : activePage === "map" ? (
-          <GardenMap 
-          entries ={getSavedEntries()} 
-          related={related}
-          onOpen={setOpenEntry}
+          <GardenMap
+            entries={getSavedEntries()}
+            related={related}
+            onOpen={setOpenEntry}
           />
         ) : activePage === "insights" ? (
           <>
@@ -411,138 +366,19 @@ function App() {
 
                 <div className="entries-grid">
                   {pageEntries.map((entry) => (
-                    <article
-                      className="entry-card"
+                    <EntryCard
                       key={entry.id}
-                      id={`entry-${entry.id}`}
-                    >
-                      {editingEntry?.id === entry.id ? (
-                        <form className="edit-form" onSubmit={handleSaveEdit}>
-                          <label>Title</label>
-                          <input
-                            value={editTitle}
-                            onChange={(event) =>
-                              setEditTitle(event.target.value)
-                            }
-                            required
-                          />
-
-                          <label>Category</label>
-                          <select
-                            value={editCategory}
-                            onChange={(event) =>
-                              setEditCategory(event.target.value)
-                            }
-                          >
-                            {categories.map((item) => (
-                              <option key={item} value={item}>
-                                {item}
-                              </option>
-                            ))}
-                          </select>
-
-                          <label>Notes</label>
-                          <textarea
-                            value={editNotes}
-                            onChange={(event) =>
-                              setEditNotes(event.target.value)
-                            }
-                            rows={4}
-                            required
-                          />
-
-                          {editError && (
-                            <p className="error-message">{editError}</p>
-                          )}
-
-                          <div className="card-actions">
-                            <button
-                              className="primary-button"
-                              disabled={savingEdit}
-                            >
-                              {savingEdit ? "Saving..." : "Save"}
-                            </button>
-                            <button
-                              type="button"
-                              className="secondary-button"
-                              onClick={cancelEditing}
-                            >
-                              Cancel
-                            </button>
-                          </div>
-                        </form>
-                      ) : (
-                        <>
-                          <div className="entry-card-header">
-                            <span className="category-tag">
-                              {entry.category}
-                            </span>
-                            <button
-                              className="menu-button"
-                              aria-label={`Options for ${entry.title}`}
-                              onClick={() =>
-                                setOpenMenuId(
-                                  openMenuId === entry.id ? null : entry.id,
-                                )
-                              }
-                            >
-                              ⋯
-                            </button>
-                            {openMenuId === entry.id && (
-                              <div className="entry-menu">
-                                <button
-                                  onClick={() => {
-                                    startEditing(entry);
-                                    setOpenMenuId(null);
-                                  }}
-                                >
-                                  Edit
-                                </button>
-                                <button
-                                  onClick={() => {
-                                    toggleType(entry.id);
-                                    setOpenMenuId(null);
-                                  }}
-                                >
-                                  {entry.type === "essay" ? "Move to Notes" : "Move to Essays"}
-                                </button>
-                                <button
-                                  onClick={() => {
-                                    handleDeleteEntry(entry.id);
-                                    setOpenMenuId(null);
-                                  }}
-                                >
-                                  Delete
-                                </button>
-                              </div>
-                            )}
-                          </div>
-
-                          <h2>
-                            <button className="related-link" onClick={() => setOpenEntry(entry)}>
-                              {entry.title}
-                            </button>
-                          </h2>
-                          <p className="entry-notes">{entry.notes}</p>
-
-                          {related[entry.id]?.length > 0 && (
-                            <p className="entry-related">
-                              <span>Connected to:</span>
-                              {related[entry.id].map((item) => (
-                                <button
-                                  key={item.id}
-                                  type="button"
-                                  className="related-link"
-                                  onClick={() => jumpToEntry(item.id)}
-                                >
-                                  {item.title}
-                                </button>
-                              ))}
-                            </p>
-                          )}
-                        </>
-                      )}
-                    </article>
+                      entry={entry}
+                      related={related[entry.id]}
+                      categories={categories}
+                      isMenuOpen={openMenuId === entry.id}
+                      onToggleMenu={() => setOpenMenuId(openMenuId === entry.id ? null : entry.id)}
+                      onSave={saveEdit}
+                      onDelete={handleDeleteEntry}
+                      onToggleType={toggleType}
+                      onOpen={setOpenEntry}
+                      onJump={jumpToEntry}
+                    />
                   ))}
                 </div>
               </>
