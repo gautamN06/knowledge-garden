@@ -250,3 +250,15 @@ input[type='range'] { padding: 0; border: 0; background: none; }
 .account-panel { text-align: center; }
 .account-panel p { margin: 0 0 12px; }
 .account-panel button { width: 100%; margin: 0; }
+
+.page-essays .entries-grid { grid-template-columns: minmax(0, 720px); justify-content: center; }
+.essay-cover { height: 200px; margin-bottom: 14px; border-radius: 12px; background-size: cover; background-position: center; }
+.essay-preview { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+.essay { max-width: 680px; margin: 0 auto; }
+.essay-hero { height: 320px; margin: 20px 0 28px; border-radius: 16px; background-size: cover; background-position: center; }
+.essay h1 { font-family: Literata, Georgia, serif; font-size: 42px; line-height: 1.15; margin: 8px 0 28px; }
+.essay-body { font-family: Literata, Georgia, serif; font-size: 19px; line-height: 1.8; }
+.essay-body > p:first-child::first-letter { float: left; font-size: 3.4em; line-height: 0.9; padding: 6px 10px 0 0; color: var(--leaf); }
+.essay footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); }
+.essay footer button { margin: 0 8px 8px 0; }

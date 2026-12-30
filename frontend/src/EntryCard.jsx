@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { COVERS, coverStyle } from "./covers";
+
 
 function EntryCard({
   entry, related = [], categories, isMenuOpen,
@@ -6,6 +8,7 @@ function EntryCard({
 }) {
   const [draft, setDraft] = useState(null); // null means "not editing"
   const [error, setError] = useState("");
+  const isEssay = entry.type === "essay";
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -14,6 +17,7 @@ function EntryCard({
         title: draft.title.trim(),
         category: draft.category,
         notes: draft.notes.trim(),
+        cover: draft.cover?.trim() ?? "",
       });
       setDraft(null);
     } catch {
@@ -46,6 +50,18 @@ function EntryCard({
           <label>Notes</label>
           <textarea value={draft.notes} onChange={change("notes")} rows={4} required />
 
+          {isEssay && (
+            <>
+              <label>Cover (preset name or image link)</label>
+              <input list="covers" value={draft.cover ?? ""} onChange={change("cover")} />
+              <datalist id="covers">
+                {Object.keys(COVERS).map((name) => (
+                  <option key={name} value={name} />
+                ))}
+              </datalist>
+            </>
+          )}
+
           {error && <p className="error-message">{error}</p>}
 
           <div className="card-actions">
@@ -57,6 +73,8 @@ function EntryCard({
         </form>
       ) : (
         <>
+          {isEssay && <div className="essay-cover" style={coverStyle(entry)} />}
+
           <div className="entry-card-header">
             <span className="category-tag">{entry.category}</span>
             <button className="menu-button" aria-label={`Options for ${entry.title}`} onClick={onToggleMenu}>
@@ -66,7 +84,7 @@ function EntryCard({
               <div className="entry-menu">
                 <button onClick={() => choose(() => setDraft(entry))}>Edit</button>
                 <button onClick={() => choose(() => onToggleType(entry.id))}>
-                  {entry.type === "essay" ? "Move to Notes" : "Move to Essays"}
+                  {isEssay ? "Move to Notes" : "Move to Essays"}
                 </button>
                 <button onClick={() => choose(() => onDelete(entry.id))}>Delete</button>
               </div>
@@ -78,7 +96,8 @@ function EntryCard({
               {entry.title}
             </button>
           </h2>
-          <p className="entry-notes">{entry.notes}</p>
+          <p className={isEssay ? "entry-notes essay-preview" : "entry-notes"}>{entry.notes}</p>
+          {isEssay && <p>{Math.ceil(entry.notes.split(/\s+/).length / 200)} min read</p>}
 
           {related.length > 0 && (
             <p className="entry-related">

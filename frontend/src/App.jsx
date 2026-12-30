@@ -14,6 +14,7 @@ import ChatPage from "./ChatPage";
 import NotesPage from "./NotesPage";
 import Account from "./Account";
 import { supabase } from "./supabase";
+import EssayView from "./EssayView";
 
 function App() {
   const [activePage, setActivePage] = useState("garden");
@@ -93,6 +94,17 @@ function App() {
   }
 
   function renderPage() {
+    if (openEntry?.type === "essay") {
+      return (
+        <EssayView
+          key={openEntry.id}
+          entry={openEntry}
+          related={related[openEntry.id] || []}
+          onBack={() => setOpenEntry(null)}
+          onOpen={(item) => openArticle(entries.find((e) => e.id === item.id))}
+        />
+      );
+    }
     if (openEntry) {
       return (
         <ArticleView
