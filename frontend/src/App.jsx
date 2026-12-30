@@ -7,35 +7,7 @@ import ArticleView from "./ArticleView";
 import { getReflections, saveReflections} from "./sampleReflections";
 import GardenMap from "./GardenMap";
 import HomePage from "./HomePage";
-
-const STORAGE_KEY = "knowledge-garden-entries";
-
-function getSavedEntries() {
-  try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-  } catch {
-    return [];
-  }
-}
-
-function saveEntries(entries) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
-}
-
-function filterEntries(entries, search, category) {
-  const query = search.trim().toLowerCase();
-
-  return entries.filter((entry) => {
-    const matchesSearch =
-      !query ||
-      entry.title.toLowerCase().includes(query) ||
-      entry.notes.toLowerCase().includes(query);
-
-    const matchesCategory = !category || entry.category === category;
-
-    return matchesSearch && matchesCategory;
-  });
-}
+import { getSavedEntries, saveEntries, filterEntries } from "./storage";
 
 const SUGGESTED_QUESTIONS = [
   "Which book is about distraction instead of fear?",
