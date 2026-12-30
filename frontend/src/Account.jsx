@@ -38,23 +38,28 @@ function Account() {
           {user ? (
             <>
               <p>{user.email}</p>
-              <button className="secondary-button" onClick={() => supabase.auth.signOut()}>
+              <button
+                className="secondary-button"
+                onClick={async () => {
+                  await supabase.auth.signOut();
+                  window.location.reload();
+                }}
+              >
                 Sign out
               </button>
             </>
           ) : (
-            <form onSubmit={signIn}>
-              <p>We'll email you a link. No password needed.</p>
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Your email"
-                required
-              />
-              <button className="primary-button">Send link</button>
-              {message && <p>{message}</p>}
-            </form>
+            <button
+              className="primary-button"
+              onClick={() =>
+                supabase.auth.signInWithOAuth({
+                  provider: "google",
+                  options: { redirectTo: window.location.origin },
+                })
+              }
+            >
+              Sign in with Google
+            </button>
           )}
         </div>
       )}

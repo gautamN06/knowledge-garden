@@ -246,3 +246,7 @@ input[type='range'] { padding: 0; border: 0; background: none; }
 .avatar { width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--pine); color: #fff; font-weight: 700; cursor: pointer; }
 .account-panel { width: 260px; padding: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 24px #0002; overflow-wrap: anywhere; }
 .account-panel input { width: 100%; margin-bottom: 8px; }
+
+.account-panel { text-align: center; }
+.account-panel p { margin: 0 0 12px; }
+.account-panel button { width: 100%; margin: 0; }

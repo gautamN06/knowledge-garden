@@ -7,12 +7,13 @@ import ArticleView from "./ArticleView";
 import { getReflections, saveReflections } from "./sampleReflections";
 import GardenMap from "./GardenMap";
 import HomePage from "./HomePage";
-import { getSavedEntries, saveEntries } from "./storage";
+import { getSavedEntries, saveEntries, loadUser } from "./storage";
 import Sidebar from "./Sidebar";
 import { useChat } from "./useChat";
 import ChatPage from "./ChatPage";
 import NotesPage from "./NotesPage";
 import Account from "./Account";
+import { supabase } from "./supabase";
 
 function App() {
   const [activePage, setActivePage] = useState("garden");
@@ -44,6 +45,16 @@ function App() {
       cancelled = true;
     };
   }, [version]);
+
+  useEffect(() => {
+    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+      // the timeout avoids calling Supabase from inside its own callback
+      setTimeout(async () => {
+        if (await loadUser(session?.user.id ?? null)) setVersion((v) => v + 1);
+      });
+    });
+    return () => data.subscription.unsubscribe();
+  }, []);
 
   // every change goes through here: read, modify, save, re-render
   function update(change) {
