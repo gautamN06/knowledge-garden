@@ -4,8 +4,9 @@ import { findRelevant, embedMissing, findRelated } from "./search";
 import { SAMPLE_NOTES } from "./sampleNotes";
 import Insights from './Insights'
 import ArticleView from "./ArticleView";
-import { getReflections, saveReflections } from "./sampleReflections";
+import { getReflections, saveReflections} from "./sampleReflections";
 import GardenMap from "./GardenMap";
+import HomePage from "./HomePage";
 
 const STORAGE_KEY = "knowledge-garden-entries";
 
@@ -215,7 +216,6 @@ function App() {
       setOpenEntry(getSavedEntries().find((e) => e.id === entryId));
     }
   }
-  
 
   function startEditing(entry) {
     setEditingEntry(entry);
@@ -244,11 +244,11 @@ function App() {
       const updatedEntries = savedEntries.map((entry) =>
         entry.id === editingEntry.id
           ? {
-            ...entry,
-            title: editTitle.trim(),
-            category: editCategory,
-            notes: editNotes.trim(),
-          }
+              ...entry,
+              title: editTitle.trim(),
+              category: editCategory,
+              notes: editNotes.trim(),
+            }
           : entry,
       );
 
@@ -331,6 +331,16 @@ function App() {
     }
   }
 
+  function goTo(page) {
+    setActivePage(page);
+    setShowForm(false);
+    cancelEditing();
+    setOpenMenuId(null);
+    setOpenEntry(null);
+    setSearch("");
+    setCategory("");
+  }
+
   const categories = [
     "Book",
     "Person",
@@ -355,31 +365,37 @@ function App() {
         <nav className="sidebar-nav">
           <button
             className={activePage === "garden" ? "nav-item active" : "nav-item"}
-            onClick={() => setActivePage("garden")}
+            onClick={() => goTo("garden")}
           >
             <span>🌿</span> My Garden
           </button>
           <button
+            className={activePage === "notes" ? "nav-item active" : "nav-item"}
+            onClick={() => goTo("notes")}
+          >
+            <span>🗒️</span> Notes
+          </button>
+          <button
             className={activePage === "essays" ? "nav-item active" : "nav-item"}
-            onClick={() => setActivePage("essays")}
+            onClick={() => goTo("essays")}
           >
             <span>📝</span> Essays
           </button>
           <button
             className={activePage === "chat" ? "nav-item active" : "nav-item"}
-            onClick={() => setActivePage("chat")}
+            onClick={() => goTo("chat")}
           >
             <span>💬</span> Ask Your Garden
           </button>
-          <button
+          <button 
             className={activePage === 'insights' ? 'nav-item active' : 'nav-item'}
-            onClick={() => setActivePage('insights')}
+            onClick={() => goTo('insights')}
           >
-            <span>🧭</span> Insights
+            <span>🧭</span> Insights 
           </button>
           <button
             className={activePage === "map" ? "nav-item active" : "nav-item"}
-            onClick={() => setActivePage("map")}
+            onClick={() => goTo("map")}
           >
             <span>🗺️</span> Garden Map
           </button>
@@ -392,20 +408,22 @@ function App() {
 
       <main className="main-content">
         {openEntry ? (
-          <ArticleView
-            entry={openEntry}
-            onBack={() => setOpenEntry(null)}
-            backLabel={activePage === "map" ? "Back to map" : "Back to garden"}
-            related={related[openEntry.id] || []}
-            onOpen={(item) =>
-              setOpenEntry(getSavedEntries().find((e) => e.id === item.id))
-            }
+          <ArticleView 
+          entry={openEntry} 
+          onBack={() => setOpenEntry(null)}
+          backLabel={activePage === "map" ? "Back to map" : "Back to garden"}
+          related={related[openEntry.id] || []}
+          onOpen={(item) => 
+            setOpenEntry(getSavedEntries().find((e) => e.id === item.id))
+          }
           />
+        ) : activePage === "garden" ? (
+          <HomePage entries={getSavedEntries()} onOpen={setOpenEntry} />
         ) : activePage === "map" ? (
-          <GardenMap
-            entries={getSavedEntries()}
-            related={related}
-            onOpen={setOpenEntry}
+          <GardenMap 
+          entries ={getSavedEntries()} 
+          related={related}
+          onOpen={setOpenEntry}
           />
         ) : activePage === "insights" ? (
           <>
@@ -418,12 +436,12 @@ function App() {
               saveEntries={demoMode ? saveReflections : saveEntries}
             />
           </>
-        ) : activePage === 'garden' || isEssays ? (
+        ) : activePage === "notes" || isEssays ? (
           <>
             <header className="page-header">
               <div>
                 <p className="eyebrow">YOUR PERSONAL KNOWLEDGE BASE</p>
-                <h1>{isEssays ? "Essays" : "My Garden"}</h1>
+                <h1>{isEssays ? "Essays" : "Notes"}</h1>
                 <p className="page-subtitle">
                   Collect the things you learn and love.
                 </p>
