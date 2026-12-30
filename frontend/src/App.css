@@ -241,3 +241,8 @@ input, select, textarea { width: 100%; padding: 12px 14px; border: 1px solid var
 
 /* the general input padding was stopping slider handles short of the ends */
 input[type='range'] { padding: 0; border: 0; background: none; }
+
+.account { position: fixed; top: 16px; right: 20px; z-index: 30; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.avatar { width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--pine); color: #fff; font-weight: 700; cursor: pointer; }
+.account-panel { width: 260px; padding: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 24px #0002; overflow-wrap: anywhere; }
+.account-panel input { width: 100%; margin-bottom: 8px; }

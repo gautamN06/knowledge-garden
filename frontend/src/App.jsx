@@ -12,6 +12,7 @@ import Sidebar from "./Sidebar";
 import { useChat } from "./useChat";
 import ChatPage from "./ChatPage";
 import NotesPage from "./NotesPage";
+import Account from "./Account";
 
 function App() {
   const [activePage, setActivePage] = useState("garden");
@@ -93,7 +94,12 @@ function App() {
       );
     }
     if (activePage === "garden") {
-      return <HomePage entries={entries} onOpen={openArticle} onWrite={startWriting} />;
+      return (
+        <>
+          <Account />
+          <HomePage entries={entries} onOpen={openArticle} onWrite={startWriting} />
+        </>
+      );
     }
     if (activePage === "map") {
       return <GardenMap entries={entries} related={related} onOpen={openArticle} />;
@@ -134,6 +140,7 @@ function App() {
   return (
     <div className="app">
       <Sidebar activePage={activePage} goTo={goTo} />
+      <Account />
       <main className="main-content">{renderPage()}</main>
     </div>
   );
