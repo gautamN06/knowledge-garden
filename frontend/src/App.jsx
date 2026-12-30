@@ -2,57 +2,26 @@ import { useEffect, useState } from "react";
 import "./App.css";
 import { embedMissing, findRelated } from "./search";
 import { SAMPLE_NOTES } from "./sampleNotes";
-import Insights from './Insights'
+import Insights from "./Insights";
 import ArticleView from "./ArticleView";
 import { getReflections, saveReflections } from "./sampleReflections";
 import GardenMap from "./GardenMap";
 import HomePage from "./HomePage";
-import { getSavedEntries, saveEntries, filterEntries } from "./storage";
+import { getSavedEntries, saveEntries } from "./storage";
 import Sidebar from "./Sidebar";
 import { useChat } from "./useChat";
 import ChatPage from "./ChatPage";
-import EntryCard from "./EntryCard";
-
+import NotesPage from "./NotesPage";
 
 function App() {
-
-  const [demoMode, setDemoMode] = useState(false);
-
-  const [entries, setEntries] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-  const [search, setSearch] = useState("");
-  const [category, setCategory] = useState("");
   const [activePage, setActivePage] = useState("garden");
-
-  const [related, setRelated] = useState({});
-  const [connectionsTick, setConnectionsTick] = useState(0);
-
-
-  const [showForm, setShowForm] = useState(false);
-  const [newTitle, setNewTitle] = useState("");
-  const [newCategory, setNewCategory] = useState("Book");
-  const [newNotes, setNewNotes] = useState("");
-  const [saving, setSaving] = useState(false);
-  const [formError, setFormError] = useState("");
-
-  const [openMenuId, setOpenMenuId] = useState(null);
-
   const [openEntry, setOpenEntry] = useState(null);
-
+  const [startTitle, setStartTitle] = useState(null);
+  const [demoMode, setDemoMode] = useState(false);
+  const [related, setRelated] = useState({});
+  const [version, setVersion] = useState(0); // bumped after every change
   const chat = useChat();
-
-  useEffect(() => {
-    try {
-      setLoading(true);
-      setError("");
-      setEntries(filterEntries(getSavedEntries(), search, category));
-    } catch {
-      setError("Could not load your saved entries.");
-    } finally {
-      setLoading(false);
-    }
-  }, [search, category]);
+  const entries = getSavedEntries();
 
   useEffect(() => {
     let cancelled = false;
@@ -63,331 +32,109 @@ function App() {
       } catch {
         // connections are a bonus, so ignore embedding errors
       }
-
       if (cancelled) return;
 
       const all = getSavedEntries();
-      const map = {};
-      all.forEach((entry) => {
-        map[entry.id] = findRelated(entry, all);
-      });
-      setRelated(map);
+      setRelated(Object.fromEntries(all.map((e) => [e.id, findRelated(e, all)])));
     }
 
     loadConnections();
     return () => {
       cancelled = true;
     };
-  }, [connectionsTick]);
+  }, [version]);
 
-  function handleAddEntry(event) {
-    event.preventDefault();
-    setSaving(true);
-    setFormError("");
-
-    try {
-      const savedEntries = getSavedEntries();
-
-      const newEntry = {
-        id: Date.now(),
-        title: newTitle.trim(),
-        category: newCategory,
-        notes: newNotes.trim(),
-        type: activePage === "essays" ? "essay" : "note",
-      };
-
-      const updatedEntries = [...savedEntries, newEntry];
-      saveEntries(updatedEntries);
-      setEntries(filterEntries(updatedEntries, search, category));
-      setConnectionsTick((tick) => tick + 1);
-
-      setNewTitle("");
-      setNewCategory("Book");
-      setNewNotes("");
-      setShowForm(false);
-    } catch {
-      setFormError("Could not save entry. Please try again.");
-    } finally {
-      setSaving(false);
-    }
+  // every change goes through here: read, modify, save, re-render
+  function update(change) {
+    saveEntries(change(getSavedEntries()));
+    setVersion((v) => v + 1);
   }
 
-  function handleDeleteEntry(entryId) {
-    const confirmed = window.confirm(
-      "Are you sure you want to delete this entry?",
+  const addEntry = (data) => update((all) => [...all, { id: Date.now(), ...data }]);
+  const saveEdit = (id, changes) =>
+    update((all) => all.map((e) => (e.id === id ? { ...e, ...changes } : e)));
+  const deleteEntry = (id) => update((all) => all.filter((e) => e.id !== id));
+  const toggleType = (id) =>
+    update((all) =>
+      all.map((e) => (e.id === id ? { ...e, type: e.type === "essay" ? "note" : "essay" } : e)),
     );
-
-    if (!confirmed) return;
-
-    try {
-      const savedEntries = getSavedEntries();
-      const updatedEntries = savedEntries.filter(
-        (entry) => entry.id !== entryId,
-      );
-
-      saveEntries(updatedEntries);
-      setEntries(filterEntries(updatedEntries, search, category));
-      setConnectionsTick((tick) => tick + 1);
-    } catch {
-      alert("Could not delete entry. Please try again.");
-    }
-  }
-
-  function toggleType(id) {
-    const updated = getSavedEntries().map((e) =>
-      e.id === id ? { ...e, type: e.type === "essay" ? "note" : "essay" } : e,
-    );
-    saveEntries(updated);
-    setEntries(filterEntries(updated, search, category));
-  }
-
-  function handleLoadSamples() {
-    try {
-      const savedEntries = getSavedEntries();
-      const existingTitles = new Set(
-        savedEntries.map((entry) => entry.title.toLowerCase()),
-      );
-
-      const newOnes = SAMPLE_NOTES.filter(
-        (note) => !existingTitles.has(note.title.toLowerCase()),
-      );
-
-      const updatedEntries = [...savedEntries, ...newOnes];
-      saveEntries(updatedEntries);
-      setEntries(filterEntries(updatedEntries, search, category));
-      setConnectionsTick((tick) => tick + 1);
-    } catch {
-      setError("Could not load sample notes.");
-    }
-  }
-
-  function jumpToEntry(entryId) {
-    const card = document.getElementById(`entry-${entryId}`);
-
-    if (card) {
-      card.scrollIntoView({ behavior: "smooth", block: "center" });
-    } else {
-      // the entry is on the other page (or filtered out), so open it instead
-      setOpenEntry(getSavedEntries().find((e) => e.id === entryId));
-    }
-  }
-
-  function saveEdit(id, changes) {
-    const updated = getSavedEntries().map((e) =>
-      e.id === id ? { ...e, ...changes } : e,
-    );
-    saveEntries(updated);
-    setEntries(filterEntries(updated, search, category));
-    setConnectionsTick((tick) => tick + 1);
-  }
+  const loadSamples = () =>
+    update((all) => {
+      const titles = new Set(all.map((e) => e.title.toLowerCase()));
+      return [...all, ...SAMPLE_NOTES.filter((n) => !titles.has(n.title.toLowerCase()))];
+    });
 
   function goTo(page) {
     setActivePage(page);
-    setShowForm(false);
-    setOpenMenuId(null);
     setOpenEntry(null);
-    setSearch("");
-    setCategory("");
+    setStartTitle(null);
   }
 
   function startWriting(page, title = "") {
     goTo(page);
-    setNewTitle(title);
-    setShowForm(true);
+    setStartTitle(title);
   }
 
-  const categories = [
-    "Book",
-    "Person",
-    "Movie",
-    "Show",
-    "Game",
-    "Idea",
-    "Other",
-  ];
+  function openArticle(entry) {
+    setStartTitle(null);
+    setOpenEntry(entry);
+  }
 
-  const isEssays = activePage === "essays";
-  const pageEntries = entries.filter((e) => (e.type === "essay") === isEssays);
+  function renderPage() {
+    if (openEntry) {
+      return (
+        <ArticleView
+          entry={openEntry}
+          onBack={() => setOpenEntry(null)}
+          backLabel={activePage === "map" ? "Back to map" : "Back to garden"}
+          related={related[openEntry.id] || []}
+          onOpen={(item) => openArticle(entries.find((e) => e.id === item.id))}
+        />
+      );
+    }
+    if (activePage === "garden") {
+      return <HomePage entries={entries} onOpen={openArticle} onWrite={startWriting} />;
+    }
+    if (activePage === "map") {
+      return <GardenMap entries={entries} related={related} onOpen={openArticle} />;
+    }
+    if (activePage === "insights") {
+      return (
+        <>
+          <button className="secondary-button" onClick={() => setDemoMode(!demoMode)}>
+            {demoMode ? "Back to my notes" : "Try student reflections demo"}
+          </button>
+          <Insights
+            key={demoMode ? "demo" : "mine"}
+            getEntries={demoMode ? getReflections : getSavedEntries}
+            saveEntries={demoMode ? saveReflections : saveEntries}
+          />
+        </>
+      );
+    }
+    if (activePage === "chat") return <ChatPage {...chat} />;
+
+    return (
+      <NotesPage
+        key={activePage}
+        isEssays={activePage === "essays"}
+        entries={entries}
+        related={related}
+        startTitle={startTitle}
+        onAdd={addEntry}
+        onSave={saveEdit}
+        onDelete={deleteEntry}
+        onToggleType={toggleType}
+        onLoadSamples={loadSamples}
+        onOpen={openArticle}
+      />
+    );
+  }
 
   return (
     <div className="app">
       <Sidebar activePage={activePage} goTo={goTo} />
-      <main className="main-content">
-        {openEntry ? (
-          <ArticleView
-            entry={openEntry}
-            onBack={() => setOpenEntry(null)}
-            backLabel={activePage === "map" ? "Back to map" : "Back to garden"}
-            related={related[openEntry.id] || []}
-            onOpen={(item) =>
-              setOpenEntry(getSavedEntries().find((e) => e.id === item.id))
-            }
-          />
-        ) : activePage === "garden" ? (
-          <HomePage entries={getSavedEntries()} onOpen={setOpenEntry} onWrite={startWriting} />
-        ) : activePage === "map" ? (
-          <GardenMap
-            entries={getSavedEntries()}
-            related={related}
-            onOpen={setOpenEntry}
-          />
-        ) : activePage === "insights" ? (
-          <>
-            <button className="secondary-button" onClick={() => setDemoMode(!demoMode)}>
-              {demoMode ? "Back to my notes" : "Try student reflections demo"}
-            </button>
-            <Insights
-              key={demoMode ? "demo" : "mine"}
-              getEntries={demoMode ? getReflections : getSavedEntries}
-              saveEntries={demoMode ? saveReflections : saveEntries}
-            />
-          </>
-        ) : activePage === "notes" || isEssays ? (
-          <>
-            <header className="page-header">
-              <div>
-                <p className="eyebrow">YOUR PERSONAL KNOWLEDGE BASE</p>
-                <h1>{isEssays ? "Essays" : "Notes"}</h1>
-                <p className="page-subtitle">
-                  Collect the things you learn and love.
-                </p>
-              </div>
-
-              <button
-                className="primary-button"
-                onClick={() => {
-                  setShowForm(!showForm);
-                  setFormError("");
-                }}
-              >
-                {showForm ? "Cancel" : "+ Add Entry"}
-              </button>
-            </header>
-
-            {showForm && (
-              <form className="entry-form" onSubmit={handleAddEntry}>
-                <h2>Plant a new idea</h2>
-
-                <label htmlFor="new-title">Title</label>
-                <input
-                  id="new-title"
-                  value={newTitle}
-                  onChange={(event) => setNewTitle(event.target.value)}
-                  placeholder="e.g. 1984, Ali ibn Abu Talib"
-                  required
-                />
-
-                <label htmlFor="new-category">Category</label>
-                <select
-                  id="new-category"
-                  value={newCategory}
-                  onChange={(event) => setNewCategory(event.target.value)}
-                >
-                  {categories.map((item) => (
-                    <option key={item} value={item}>
-                      {item}
-                    </option>
-                  ))}
-                </select>
-
-                <label htmlFor="new-notes">Notes</label>
-                <textarea
-                  id="new-notes"
-                  value={newNotes}
-                  onChange={(event) => setNewNotes(event.target.value)}
-                  placeholder="What do you want to remember about this?"
-                  rows={4}
-                  required
-                />
-
-                {formError && <p className="error-message">{formError}</p>}
-
-                <button className="primary-button" disabled={saving}>
-                  {saving ? "Saving..." : "Save Entry"}
-                </button>
-              </form>
-            )}
-
-            <div className="toolbar">
-              <input
-                className="search-input"
-                value={search}
-                onChange={(event) => setSearch(event.target.value)}
-                placeholder="Search your garden..."
-                aria-label="Search entries"
-              />
-
-              <select
-                className="category-filter"
-                value={category}
-                onChange={(event) => setCategory(event.target.value)}
-                aria-label="Filter by category"
-              >
-                <option value="">All categories</option>
-                {categories.map((item) => (
-                  <option key={item} value={item}>
-                    {item}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            {error && <p className="error-message">{error}</p>}
-
-            {loading ? (
-              <p className="empty-state">Loading your garden...</p>
-            ) : pageEntries.length === 0 ? (
-              <div className="empty-state">
-                <div className="empty-icon">🌱</div>
-                <h2>Your garden is waiting to grow</h2>
-                <p>Add your first entry, or try a different search.</p>
-                {!showForm && (
-                  <button
-                    className="primary-button"
-                    onClick={() => setShowForm(true)}
-                  >
-                    + Add Your First Entry
-                  </button>
-                )}
-                {!isEssays && !search && !category && (
-                  <button
-                    className="secondary-button"
-                    onClick={handleLoadSamples}
-                  >
-                    Load sample notes
-                  </button>
-                )}
-              </div>
-            ) : (
-              <>
-                <p className="entry-count">
-                  {pageEntries.length} {pageEntries.length === 1 ? "entry" : "entries"}
-                </p>
-
-                <div className="entries-grid">
-                  {pageEntries.map((entry) => (
-                    <EntryCard
-                      key={entry.id}
-                      entry={entry}
-                      related={related[entry.id]}
-                      categories={categories}
-                      isMenuOpen={openMenuId === entry.id}
-                      onToggleMenu={() => setOpenMenuId(openMenuId === entry.id ? null : entry.id)}
-                      onSave={saveEdit}
-                      onDelete={handleDeleteEntry}
-                      onToggleType={toggleType}
-                      onOpen={setOpenEntry}
-                      onJump={jumpToEntry}
-                    />
-                  ))}
-                </div>
-              </>
-            )}
-          </>
-        ) : (
-          <ChatPage {...chat} />
-        )}
-      </main>
+      <main className="main-content">{renderPage()}</main>
     </div>
   );
 }
