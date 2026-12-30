@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import "./App.css";
-import { findRelevant, embedMissing, findRelated } from "./search";
+import { embedMissing, findRelated } from "./search";
 import { SAMPLE_NOTES } from "./sampleNotes";
 import Insights from './Insights'
 import ArticleView from "./ArticleView";
@@ -8,13 +8,10 @@ import { getReflections, saveReflections} from "./sampleReflections";
 import GardenMap from "./GardenMap";
 import HomePage from "./HomePage";
 import { getSavedEntries, saveEntries, filterEntries } from "./storage";
+import Sidebar from "./Sidebar";
+import { useChat } from "./useChat";
+import ChatPage from "./ChatPage";
 
-const SUGGESTED_QUESTIONS = [
-  "Which book is about distraction instead of fear?",
-  "What have I said about Orwell?",
-  "Who wrote the first computer program?",
-  "Which movies have I saved?",
-];
 
 function App() {
 
@@ -30,16 +27,6 @@ function App() {
   const [related, setRelated] = useState({});
   const [connectionsTick, setConnectionsTick] = useState(0);
 
-  const [chatInput, setChatInput] = useState("");
-  const [chatMessages, setChatMessages] = useState([
-    {
-      role: "assistant",
-      content: "Hey! Ask me about anything in your knowledge garden!",
-      usedEntries: [],
-    },
-  ]);
-  const [chatLoading, setChatLoading] = useState(false);
-  const [chatError, setChatError] = useState("");
 
   const [showForm, setShowForm] = useState(false);
   const [newTitle, setNewTitle] = useState("");
@@ -58,6 +45,8 @@ function App() {
   const [openMenuId, setOpenMenuId] = useState(null);
 
   const [openEntry, setOpenEntry] = useState(null);
+
+  const chat = useChat(); 
 
   useEffect(() => {
     try {
@@ -235,73 +224,6 @@ function App() {
     }
   }
 
-  async function handleSendMessage(event) {
-    event.preventDefault();
-
-    const message = chatInput.trim();
-    if (!message || chatLoading) return;
-
-    const history = chatMessages
-      .filter((item) => item.role === "user" || item.role === "assistant")
-      .slice(-8)
-      .map(({ role, content }) => ({ role, content }));
-
-    setChatMessages((current) => [
-      ...current,
-      { role: "user", content: message, usedEntries: [] },
-    ]);
-    setChatInput("");
-    setChatError("");
-    setChatLoading(true);
-
-    try {
-      const relevantEntries = await findRelevant(
-        message,
-        getSavedEntries(),
-        saveEntries,
-      );
-
-      const response = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          message,
-          history,
-          entries: relevantEntries,
-        }),
-      });
-
-      if (!response.ok) {
-        let message =
-          "Something went wrong getting an answer. Please try again.";
-
-        if (response.status == 404) {
-          message =
-            "The chat API is not set up yet. Your saved entries still work.";
-        } else if (response.status == 429) {
-          message =
-            "You're asking a lot of questions. Give it a minute and try again.";
-        }
-
-        throw new Error(message);
-      }
-
-      const data = await response.json();
-
-      setChatMessages((current) => [
-        ...current,
-        {
-          role: "assistant",
-          content: data.reply,
-          usedEntries: data.used_entries ?? relevantEntries,
-        },
-      ]);
-    } catch (err) {
-      setChatError(err.message || "Something went wrong.");
-    } finally {
-      setChatLoading(false);
-    }
-  }
 
   function goTo(page) {
     setActivePage(page);
@@ -334,56 +256,7 @@ function App() {
 
   return (
     <div className="app">
-      <aside className="sidebar">
-        <div className="logo">
-          <span className="logo-icon">🌱</span>
-          <span>Knowledge Garden</span>
-        </div>
-
-        <nav className="sidebar-nav">
-          <button
-            className={activePage === "garden" ? "nav-item active" : "nav-item"}
-            onClick={() => goTo("garden")}
-          >
-            <span>🌿</span> My Garden
-          </button>
-          <button
-            className={activePage === "notes" ? "nav-item active" : "nav-item"}
-            onClick={() => goTo("notes")}
-          >
-            <span>🗒️</span> Notes
-          </button>
-          <button
-            className={activePage === "essays" ? "nav-item active" : "nav-item"}
-            onClick={() => goTo("essays")}
-          >
-            <span>📝</span> Essays
-          </button>
-          <button
-            className={activePage === "chat" ? "nav-item active" : "nav-item"}
-            onClick={() => goTo("chat")}
-          >
-            <span>💬</span> Ask Your Garden
-          </button>
-          <button 
-            className={activePage === 'insights' ? 'nav-item active' : 'nav-item'}
-            onClick={() => goTo('insights')}
-          >
-            <span>🧭</span> Insights 
-          </button>
-          <button
-            className={activePage === "map" ? "nav-item active" : "nav-item"}
-            onClick={() => goTo("map")}
-          >
-            <span>🗺️</span> Garden Map
-          </button>
-        </nav>
-
-        <div className="sidebar-bottom">
-          <p>Your personal space for ideas, knowledge, and connections.</p>
-        </div>
-      </aside>
-
+      <Sidebar activePage={activePage} goTo={goTo} />
       <main className="main-content">
         {openEntry ? (
           <ArticleView 
@@ -676,88 +549,7 @@ function App() {
             )}
           </>
         ) : (
-          <section className="chat-page">
-            <header className="page-header">
-              <div>
-                <p className="eyebrow">YOUR PERSONAL KNOWLEDGE ASSISTANT</p>
-                <h1>Ask Your Garden</h1>
-                <p className="page-subtitle">
-                  Ask questions about the knowledge you've saved.
-                </p>
-              </div>
-            </header>
-
-            <div className="chat-panel">
-              <div className="chat-messages">
-                {chatMessages.map((message, index) => (
-                  <div
-                    className={`chat-message ${message.role === "user" ? "user-message" : "assistant-message"}`}
-                    key={`${message.role}-${index}`}
-                  >
-                    <div className="message-role">
-                      {message.role === "user" ? "You" : "Garden Assistant"}
-                    </div>
-                    <p>{message.content}</p>
-
-                    {message.usedEntries?.length > 0 && (
-                      <div className="used-entries">
-                        <span>Notes checked:</span>
-                        {message.usedEntries.map((entry) => (
-                          <span className="used-entry-tag" key={entry.id}>
-                            {entry.title}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                ))}
-
-                {chatLoading && (
-                  <div className="chat-message assistant-message">
-                    <p>Thinking about your garden...</p>
-                  </div>
-                )}
-              </div>
-
-              {chatError && <p className="error-message">{chatError}</p>}
-
-              {chatMessages.length === 1 && (
-                <div className="suggestions">
-                  <span>Try asking:</span>
-                  {SUGGESTED_QUESTIONS.map((question) => (
-                    <button
-                      key={question}
-                      type="button"
-                      className="suggestion-chip"
-                      onClick={() => setChatInput(question)}
-                    >
-                      {question}
-                    </button>
-                  ))}
-                </div>
-              )}
-
-              <form className="chat-form" onSubmit={handleSendMessage}>
-                <input
-                  value={chatInput}
-                  onChange={(event) => setChatInput(event.target.value)}
-                  placeholder="Ask about something you've saved..."
-                  aria-label="Message"
-                  disabled={chatLoading}
-                />
-                <button
-                  className="primary-button"
-                  disabled={chatLoading || !chatInput.trim()}
-                >
-                  {chatLoading ? "Thinking..." : "Send"}
-                </button>
-              </form>
-
-              <p className="chat-disclaimer">
-                The assistant uses matching entries from your garden as context.
-              </p>
-            </div>
-          </section>
+          <ChatPage {...chat} />
         )}
       </main>
     </div>
