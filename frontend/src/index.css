@@ -21,7 +21,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 button:disabled { opacity: 0.5; cursor: default; }
 :focus-visible { outline: 3px solid var(--leaf); outline-offset: 2px; }
-
 .app { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
 
 .sidebar { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 32px; padding: 28px 18px; background: var(--pine); color: #e6f0e9; }
@@ -218,3 +217,26 @@ input, select, textarea { width: 100%; padding: 12px 14px; border: 1px solid var
 .stat-card { display: flex; flex-direction: column; padding: 20px 22px; background: var(--card); border: 1px solid var(--line); border-radius: 4px 28px; }
 .stat-card strong { font-size: 36px; color: var(--pine); }
 .stat-card span { color: var(--soft); }
+
+/* slim sidebar that opens on hover or keyboard focus; phones keep the top bar */
+@media (min-width: 721px) and (hover: hover) {
+  .app { grid-template-columns: 72px 1fr; }
+  .sidebar { z-index: 20; width: 72px; padding: 24px 12px; overflow: hidden; white-space: nowrap; transition: width 0.2s; }
+  .sidebar:hover, .sidebar:has(:focus-visible) { width: 232px; box-shadow: 8px 0 24px #0003; }
+  .logo { padding-left: 12px; }
+  .logo span:last-child, .sidebar-bottom { opacity: 0; transition: opacity 0.2s; }
+  .sidebar:hover .logo span, .sidebar:hover .sidebar-bottom,
+  .sidebar:has(:focus-visible) .logo span, .sidebar:has(:focus-visible) .sidebar-bottom { opacity: 1; }
+  .sidebar-bottom { white-space: normal; min-width: 208px; }
+  .nav-item { min-height: 44px; align-items: center; transition: transform 0.15s; transform-origin: left; }
+  .nav-item:hover { transform: scale(1.08); }
+}
+
+.hero { padding: 30px 32px; margin-bottom: 22px; border-radius: 4px 28px; background: var(--pine); color: #e6f0e9; }
+.hero h1 { margin: 0 0 6px; font-size: 36px; }
+.hero p { margin: 0 0 18px; color: #a9c4b4; }
+.hero button { margin-right: 10px; padding: 9px 16px; border: 0; border-radius: 10px; background: var(--sprout); color: var(--pine); cursor: pointer; }
+.home-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-bottom: 18px; }
+.home-card { padding: 20px 22px; background: var(--card); border: 1px solid var(--line); border-radius: 4px 28px; }
+.home-card h2 { margin: 0 0 10px; font-size: 18px; }
+.chip { display: inline-block; margin: 0 8px 8px 0; padding: 5px 12px; border-radius: 99px; background: var(--sprout); color: var(--pine); }

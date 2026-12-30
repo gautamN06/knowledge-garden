@@ -341,6 +341,12 @@ function App() {
     setCategory("");
   }
 
+  function startWriting(page, title = "") {
+    goTo(page);
+    setNewTitle(title);
+    setShowForm(true);
+  }
+
   const categories = [
     "Book",
     "Person",
@@ -418,7 +424,7 @@ function App() {
           }
           />
         ) : activePage === "garden" ? (
-          <HomePage entries={getSavedEntries()} onOpen={setOpenEntry} />
+          <HomePage entries={getSavedEntries()} onOpen={setOpenEntry} onWrite={startWriting} />
         ) : activePage === "map" ? (
           <GardenMap 
           entries ={getSavedEntries()} 

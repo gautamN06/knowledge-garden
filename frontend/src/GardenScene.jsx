@@ -1,87 +1,139 @@
-import { useState } from "react";
-import { groupNotes } from "./grouping";
+import { useEffect, useRef, useState } from "react";
 
-const COLORS = ["#e2685c", "#e9a23b", "#8d6cc4", "#4f8fd0", "#d9699f", "#3fa7a0"];
+const W = 240;
+const H = 135;
+const PETALS = ["#d95763", "#fbb954", "#a884f3", "#4d9be6", "#f68181"];
 
-function GardenScene({ entries, onOpen }) {
-  const [hovered, setHovered] = useState(null);
-  const hour = new Date().getHours();
-  const night = hour < 6 || hour >= 19;
+// each letter is one pixel, "." is see-through
+const PALETTE = { k: "#2e222f", h: "#4a3025", s: "#c98d65", g: "#1e9070", b: "#3d5a80", w: "#7a5236", l: "#239063", d: "#165a4c" };
+const GARDENER = ["..hhhh..", ".hhhhhh.", ".hsssss.", ".sksks..", "..ssss..", ".gggggg.", "sggggggs", "..gggg..", "..bbbb..", "..b..b..", ".kk..kk."];
+const FLOWER = ["..ppp..", ".ppypp.", "..ppp..", "...l...", ".ll.l..", "..lll..", "...l..."];
+const TREE = [
+  "....llllll....", "..llllllllll..", ".llplllllllll.", "lllllllllplldl",
+  "llllllllllllld", "lllplllllllldd", ".lllllllplldd.", "..ddlllllddd..",
+  ".....dwwd.....", "......ww......", "......ww......", ".....wwww.....",
+];
 
-  // entries with a shared theme get the same color
-  const colors = {};
-  groupNotes(entries, 0.3).forEach((group, i) => {
-    if (group.length > 1) group.forEach((e) => (colors[e.id] = COLORS[i % COLORS.length]));
-  });
+function sprite(ctx, rows, x, y, petal, flip) {
+  rows.forEach((row, j) =>
+    [...row].forEach((c, i) => {
+      if (c === ".") return;
+      ctx.fillStyle = c === "p" ? petal : c === "y" ? "#fff3c4" : PALETTE[c];
+      ctx.fillRect(Math.round(x) + (flip ? row.length - 1 - i : i), Math.round(y) + j, 1, 1);
+    }),
+  );
+}
 
-  const plants = entries.map((entry, i) => {
-    const words = entry.notes.split(/\s+/).filter(Boolean).length;
-    const back = i % 2 === 1;
+// spread plants over the field in staggered rows
+function layout(entries) {
+  const cols = Math.max(5, Math.ceil(Math.sqrt(entries.length * 2)));
+  const rows = Math.ceil(entries.length / cols);
+  return entries.map((entry, i) => {
+    const row = Math.floor(i / cols);
     return {
       entry,
-      back,
-      x: 40 + ((i + 0.5) * 720) / entries.length,
-      ground: back ? 232 : 262,
-      height: 35 + Math.min(Math.sqrt(words) * 4, 100),
-      color: colors[entry.id] || "#f2c94c",
+      x: 14 + (i % cols) * ((W - 40) / (cols - 1)) + (row % 2) * 10,
+      y: 45 + row * Math.min(32, 75 / Math.max(1, rows - 1)),
+      petal: PETALS[entry.id % PETALS.length],
     };
   });
-  // draw the back row first so the front row overlaps it
-  plants.sort((a, b) => b.back - a.back);
-  const active = plants.find((p) => p.entry.id === hovered);
+}
+
+function GardenScene({ entries, onOpen }) {
+  const canvasRef = useRef(null);
+  const player = useRef({ x: 116, y: 110, tx: 116, ty: 110, flip: false });
+  const keys = useRef({});
+  const [near, setNear] = useState(null);
+
+  useEffect(() => {
+    const ctx = canvasRef.current.getContext("2d");
+    const plants = layout(entries);
+    let frame;
+    let tick = 0;
+
+    function loop() {
+      tick++;
+      const p = player.current;
+      const k = keys.current;
+      const dx = (k.ArrowRight ? 1 : 0) - (k.ArrowLeft ? 1 : 0);
+      const dy = (k.ArrowDown ? 1 : 0) - (k.ArrowUp ? 1 : 0);
+      if (dx || dy) {
+        p.tx = p.x + dx;
+        p.ty = p.y + dy;
+      }
+      p.tx = Math.max(2, Math.min(W - 10, p.tx));
+      p.ty = Math.max(30, Math.min(H - 12, p.ty));
+      const dist = Math.hypot(p.tx - p.x, p.ty - p.y);
+      const moving = dist > 0.5;
+      if (moving) {
+        const step = Math.min(0.8, dist);
+        if (p.tx !== p.x) p.flip = p.tx < p.x;
+        p.x += ((p.tx - p.x) / dist) * step;
+        p.y += ((p.ty - p.y) / dist) * step;
+      }
+
+      // grass with a few fixed tufts
+      ctx.fillStyle = "#91db69";
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "#62b34c";
+      for (let i = 0; i < 90; i++) ctx.fillRect((i * 67) % W, (i * 41) % H, 2, 1);
+
+      // draw from top to bottom so things lower down overlap
+      const things = plants.map((plant) => ({
+        y: plant.y,
+        draw: () => {
+          const bob = Math.floor(tick / 40 + plant.x) % 2;
+          if (plant.entry.type === "essay") sprite(ctx, TREE, plant.x - 3, plant.y - 5, plant.petal);
+          else sprite(ctx, FLOWER, plant.x, plant.y + bob, plant.petal);
+        },
+      }));
+      things.push({
+        y: p.y,
+        draw: () => sprite(ctx, GARDENER, p.x, p.y - (moving && tick % 16 < 8 ? 1 : 0), null, p.flip),
+      });
+      things.sort((a, b) => a.y - b.y).forEach((t) => t.draw());
+
+      const found = plants.find((plant) => Math.hypot(plant.x - p.x, plant.y - p.y) < 11);
+      setNear(found ? found.entry : null);
+      frame = requestAnimationFrame(loop);
+    }
+
+    loop();
+    return () => cancelAnimationFrame(frame);
+  }, [entries]);
+
+  function walkTo(event) {
+    const box = event.currentTarget.getBoundingClientRect();
+    player.current.tx = ((event.clientX - box.left) / box.width) * W - 4;
+    player.current.ty = ((event.clientY - box.top) / box.height) * H - 6;
+  }
+
+  function onKey(event, down) {
+    if (event.key.startsWith("Arrow")) {
+      event.preventDefault();
+      keys.current[event.key] = down;
+    } else if (down && event.key === "Enter" && near) onOpen(near);
+  }
 
   return (
-    <svg viewBox="0 0 800 300" width="100%" style={{ borderRadius: "4px 28px", marginBottom: 24, display: "block" }}>
-      <style>{`
-        .plant { cursor: pointer; transform-origin: bottom; transform-box: fill-box; animation: grow 1s ease-out both, sway 5s ease-in-out 1s infinite; }
-        @keyframes grow { from { transform: scale(0); } }
-        @keyframes sway { 50% { transform: rotate(2.5deg); } }
-        @media (prefers-reduced-motion: reduce) { .plant { animation: none; } }
-      `}</style>
-
-      <rect width="800" height="300" fill={night ? "#1d2b4a" : "#cfeaf5"} />
-      <circle cx="710" cy="60" r="28" fill={night ? "#f4f1d8" : "#ffd766"} />
-      {night &&
-        [60, 150, 240, 330, 430, 520, 610].map((x, i) => (
-          <circle key={x} cx={x} cy={30 + ((i * 37) % 70)} r="1.8" fill="#fff" />
-        ))}
-      <path d="M0 215 Q200 165 420 215 T800 205 V300 H0 Z" fill="#8fc27a" />
-      <path d="M0 250 Q260 220 520 252 T800 245 V300 H0 Z" fill="#5f9e5a" />
-
-      {plants.map(({ entry, x, ground, height, color }) => (
-        <g
-          key={entry.id}
-          transform={`translate(${x} ${ground})`}
-          onClick={() => onOpen(entry)}
-          onMouseEnter={() => setHovered(entry.id)}
-          onMouseLeave={() => setHovered(null)}
-        >
-          <g className="plant">
-            {entry.type === "essay" ? (
-              <>
-                <rect x="-5" y={-height} width="10" height={height} rx="3" fill="#7a5236" />
-                <circle cy={-height} r="24" fill={color} />
-                <circle cx="-18" cy={14 - height} r="16" fill={color} />
-                <circle cx="18" cy={14 - height} r="16" fill={color} />
-              </>
-            ) : (
-              <>
-                <line y2={-height} stroke="#2f6b3a" strokeWidth="3" />
-                <ellipse cx="7" cy={-height / 2} rx="8" ry="4" fill="#2f6b3a" />
-                {[0, 72, 144, 216, 288].map((angle) => (
-                  <circle key={angle} cy={-height - 8} r="6" fill={color} transform={`rotate(${angle} 0 ${-height})`} />
-                ))}
-                <circle cy={-height} r="5" fill="#fff3c4" />
-              </>
-            )}
-          </g>
-        </g>
-      ))}
-
-      <text x="400" y="290" textAnchor="middle" fontSize="15" fill="#fff">
-        {active ? active.entry.title : entries.length ? "Hover over a plant" : "Add a note to plant your first seed"}
-      </text>
-    </svg>
+    <div style={{ marginBottom: 18, border: "4px solid #2e222f", background: "#2e222f", fontFamily: "monospace" }}>
+      <canvas
+        ref={canvasRef}
+        width={W}
+        height={H}
+        tabIndex={0}
+        aria-label="Your garden. Use arrow keys to walk and Enter to read."
+        onClick={walkTo}
+        onKeyDown={(e) => onKey(e, true)}
+        onKeyUp={(e) => onKey(e, false)}
+        onBlur={() => (keys.current = {})}
+        style={{ width: "100%", display: "block", imageRendering: "pixelated", cursor: "pointer" }}
+      />
+      <div style={{ color: "#fff", padding: "12px 14px", minHeight: 48, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
+        <span>{near ? `Oh, "${near.title}". Want to read it again?` : "Click the grass or use the arrow keys to walk up to a plant."}</span>
+        {near && <button onClick={() => onOpen(near)}>Read</button>}
+      </div>
+    </div>
   );
 }
 
