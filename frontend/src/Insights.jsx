@@ -4,7 +4,7 @@ import { groupNotes } from './grouping'
 
 const NAMES_KEY = 'knowledge-garden-theme-names'
 
-function loadNames() {
+export function loadNames() {
   try {
     return JSON.parse(localStorage.getItem(NAMES_KEY) || '{}')
   } catch {
@@ -21,7 +21,7 @@ function saveNames(names) {
 }
 
 // Identifies a group by its notes, so a name is reused only for the same notes
-const groupKey = (group) =>
+export const groupKey = (group) =>
   group
     .map((entry) => `${entry.id}:${(entry.embeddedText || '').length}`)
     .sort()

@@ -4,7 +4,7 @@ import { findRelevant, embedMissing, findRelated } from "./search";
 import { SAMPLE_NOTES } from "./sampleNotes";
 import Insights from './Insights'
 import ArticleView from "./ArticleView";
-import { getReflections, saveReflections} from "./sampleReflections";
+import { getReflections, saveReflections } from "./sampleReflections";
 import GardenMap from "./GardenMap";
 
 const STORAGE_KEY = "knowledge-garden-entries";
@@ -137,6 +137,7 @@ function App() {
         title: newTitle.trim(),
         category: newCategory,
         notes: newNotes.trim(),
+        type: activePage === "essays" ? "essay" : "note",
       };
 
       const updatedEntries = [...savedEntries, newEntry];
@@ -176,6 +177,14 @@ function App() {
     }
   }
 
+  function toggleType(id) {
+    const updated = getSavedEntries().map((e) =>
+      e.id === id ? { ...e, type: e.type === "essay" ? "note" : "essay" } : e,
+    );
+    saveEntries(updated);
+    setEntries(filterEntries(updated, search, category));
+  }
+
   function handleLoadSamples() {
     try {
       const savedEntries = getSavedEntries();
@@ -197,10 +206,16 @@ function App() {
   }
 
   function jumpToEntry(entryId) {
-    document
-      .getElementById(`entry-${entryId}`)
-      ?.scrollIntoView({ behavior: "smooth", block: "center" });
+    const card = document.getElementById(`entry-${entryId}`);
+
+    if (card) {
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+    } else {
+      // the entry is on the other page (or filtered out), so open it instead
+      setOpenEntry(getSavedEntries().find((e) => e.id === entryId));
+    }
   }
+  
 
   function startEditing(entry) {
     setEditingEntry(entry);
@@ -229,11 +244,11 @@ function App() {
       const updatedEntries = savedEntries.map((entry) =>
         entry.id === editingEntry.id
           ? {
-              ...entry,
-              title: editTitle.trim(),
-              category: editCategory,
-              notes: editNotes.trim(),
-            }
+            ...entry,
+            title: editTitle.trim(),
+            category: editCategory,
+            notes: editNotes.trim(),
+          }
           : entry,
       );
 
@@ -326,6 +341,9 @@ function App() {
     "Other",
   ];
 
+  const isEssays = activePage === "essays";
+  const pageEntries = entries.filter((e) => (e.type === "essay") === isEssays);
+
   return (
     <div className="app">
       <aside className="sidebar">
@@ -342,16 +360,22 @@ function App() {
             <span>🌿</span> My Garden
           </button>
           <button
+            className={activePage === "essays" ? "nav-item active" : "nav-item"}
+            onClick={() => setActivePage("essays")}
+          >
+            <span>📝</span> Essays
+          </button>
+          <button
             className={activePage === "chat" ? "nav-item active" : "nav-item"}
             onClick={() => setActivePage("chat")}
           >
             <span>💬</span> Ask Your Garden
           </button>
-          <button 
+          <button
             className={activePage === 'insights' ? 'nav-item active' : 'nav-item'}
             onClick={() => setActivePage('insights')}
           >
-            <span>🧭</span> Insights 
+            <span>🧭</span> Insights
           </button>
           <button
             className={activePage === "map" ? "nav-item active" : "nav-item"}
@@ -368,20 +392,20 @@ function App() {
 
       <main className="main-content">
         {openEntry ? (
-          <ArticleView 
-          entry={openEntry} 
-          onBack={() => setOpenEntry(null)}
-          backLabel={activePage === "map" ? "Back to map" : "Back to garden"}
-          related={related[openEntry.id] || []}
-          onOpen={(item) => 
-            setOpenEntry(getSavedEntries().find((e) => e.id === item.id))
-          }
+          <ArticleView
+            entry={openEntry}
+            onBack={() => setOpenEntry(null)}
+            backLabel={activePage === "map" ? "Back to map" : "Back to garden"}
+            related={related[openEntry.id] || []}
+            onOpen={(item) =>
+              setOpenEntry(getSavedEntries().find((e) => e.id === item.id))
+            }
           />
         ) : activePage === "map" ? (
-          <GardenMap 
-          entries ={getSavedEntries()} 
-          related={related}
-          onOpen={setOpenEntry}
+          <GardenMap
+            entries={getSavedEntries()}
+            related={related}
+            onOpen={setOpenEntry}
           />
         ) : activePage === "insights" ? (
           <>
@@ -394,12 +418,12 @@ function App() {
               saveEntries={demoMode ? saveReflections : saveEntries}
             />
           </>
-        ) : activePage === 'garden' ? (
+        ) : activePage === 'garden' || isEssays ? (
           <>
             <header className="page-header">
               <div>
                 <p className="eyebrow">YOUR PERSONAL KNOWLEDGE BASE</p>
-                <h1>My Garden</h1>
+                <h1>{isEssays ? "Essays" : "My Garden"}</h1>
                 <p className="page-subtitle">
                   Collect the things you learn and love.
                 </p>
@@ -488,7 +512,7 @@ function App() {
 
             {loading ? (
               <p className="empty-state">Loading your garden...</p>
-            ) : entries.length === 0 ? (
+            ) : pageEntries.length === 0 ? (
               <div className="empty-state">
                 <div className="empty-icon">🌱</div>
                 <h2>Your garden is waiting to grow</h2>
@@ -501,7 +525,7 @@ function App() {
                     + Add Your First Entry
                   </button>
                 )}
-                {!search && !category && (
+                {!isEssays && !search && !category && (
                   <button
                     className="secondary-button"
                     onClick={handleLoadSamples}
@@ -513,11 +537,11 @@ function App() {
             ) : (
               <>
                 <p className="entry-count">
-                  {entries.length} {entries.length === 1 ? "entry" : "entries"}
+                  {pageEntries.length} {pageEntries.length === 1 ? "entry" : "entries"}
                 </p>
 
                 <div className="entries-grid">
-                  {entries.map((entry) => (
+                  {pageEntries.map((entry) => (
                     <article
                       className="entry-card"
                       key={entry.id}
@@ -604,6 +628,14 @@ function App() {
                                   }}
                                 >
                                   Edit
+                                </button>
+                                <button
+                                  onClick={() => {
+                                    toggleType(entry.id);
+                                    setOpenMenuId(null);
+                                  }}
+                                >
+                                  {entry.type === "essay" ? "Move to Notes" : "Move to Essays"}
                                 </button>
                                 <button
                                   onClick={() => {

@@ -1,7 +1,7 @@
 // splitting a note into chunks
 // first at headings then long sections at paragraphs 
 
-export function chunkNote(text, maxChars = 1500) {
+export function chunkNote(text, maxChars = 800) {
     const chunks = []
 
     //cut right b4 every line starting with #, ##, or ###
@@ -15,7 +15,7 @@ export function chunkNote(text, maxChars = 1500) {
         // pack paragraphs together till chunks get too big
 
         let curr = ''
-        for (const paragraph of body.split(/\n\s*\n/)) {
+        for (const paragraph of body.split(/\n+/)) {
             const full = paragraph.trim()
             if (!full) continue 
 
