@@ -29,7 +29,7 @@ input, select, textarea { width: 100%; padding: 12px 14px; border: 1px solid var
 .error-message { color: #a52a2a; }
 
 .entry-count { color: var(--soft); font-size: 14px; }
-.entries-grid { columns: 2 300px; column-gap: 18px; }
+.entries-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; align-items: start; }
 .entry-card { break-inside: avoid; margin-bottom: 18px; padding: 20px 22px; background: var(--card); border: 1px solid var(--line); border-radius: 4px 28px; }
 .entry-card h2 { margin: 14px 0 6px; font-size: 21px; }
 .entry-notes, .chat-message p { font-family: Literata, Georgia, serif; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }

@@ -101,8 +101,6 @@ function EntryCard({
           </div>
 
           <h2>
-            {typeof entry.id === "number"}
-
             <button className="related-link" onClick={() => onOpen(entry)}>
               {entry.title}
             </button>
