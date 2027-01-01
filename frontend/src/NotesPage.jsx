@@ -17,9 +17,10 @@ function NotesPage({
   const [category, setCategory] = useState("");
   const [openMenuId, setOpenMenuId] = useState(null);
 
-  const shown = filterEntries(entries, search, category).filter(
-    (e) => (e.type === "essay") === isEssays,
-  );
+  const time = (e) => (typeof e.id === "number" ? e.id : 0); // samples go last
+  const shown = filterEntries(entries, search, category)
+    .filter((e) => (e.type === "essay") === isEssays)
+    .sort((a, b) => time(b) - time(a));
 
   // runs a save and shows a message if it fails
   function attempt(action, message) {

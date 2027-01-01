@@ -8,7 +8,11 @@ function EssayView({ entry, related, onBack, onOpen }) {
     <article className="essay">
       <button className="secondary-button" onClick={onBack}>← Back</button>
       <div className="essay-hero" style={coverStyle(entry)} />
-      <p className="eyebrow">{entry.category} · {minutes} min read</p>
+      <p className="eyebrow">
+        {entry.category} · {minutes} min read
+        {typeof entry.id === "number" &&
+          ` · ${new Date(entry.id).toLocaleDateString(undefined, { dateStyle: "medium" })}`}
+      </p>
       <h1>{entry.title}</h1>
 
       <div className="essay-body">

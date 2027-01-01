@@ -110,7 +110,7 @@ function App() {
         <ArticleView
           entry={openEntry}
           onBack={() => setOpenEntry(null)}
-          backLabel={activePage === "map" ? "Back to map" : "Back to garden"}
+          backLabel={activePage === "map" ? "Back to map" : "Back"}
           related={related[openEntry.id] || []}
           onOpen={(item) => openArticle(entries.find((e) => e.id === item.id))}
         />
