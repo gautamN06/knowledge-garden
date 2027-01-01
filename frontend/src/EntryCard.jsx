@@ -76,7 +76,16 @@ function EntryCard({
           {isEssay && <div className="essay-cover" style={coverStyle(entry)} />}
 
           <div className="entry-card-header">
-            <span className="category-tag">{entry.category}</span>
+            <span>
+              <span className="category-tag">{entry.category}</span>
+              {typeof entry.id === "number" && (
+                <small style={{ marginLeft: 10, color: "var(--soft)" }}>
+                  {new Date(entry.id).toLocaleDateString(undefined, {
+                    month: "short", day: "numeric", year: "numeric",
+                  })}
+                </small>
+              )}
+            </span>
             <button className="menu-button" aria-label={`Options for ${entry.title}`} onClick={onToggleMenu}>
               ⋯
             </button>
@@ -92,6 +101,8 @@ function EntryCard({
           </div>
 
           <h2>
+            {typeof entry.id === "number"}
+
             <button className="related-link" onClick={() => onOpen(entry)}>
               {entry.title}
             </button>
