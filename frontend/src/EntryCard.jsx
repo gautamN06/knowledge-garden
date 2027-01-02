@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { COVERS, coverStyle } from "./covers";
+import { supabase } from "./supabase";
 
 
 function EntryCard({
@@ -9,6 +10,23 @@ function EntryCard({
   const [draft, setDraft] = useState(null); // null means "not editing"
   const [error, setError] = useState("");
   const isEssay = entry.type === "essay";
+
+  async function uploadCover(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    setError("");
+
+    const { data } = await supabase.auth.getSession();
+    if (!data.session) return setError("Log in to upload an image.");
+
+    const path = `${data.session.user.id}/${Date.now()}`;
+    const { error } = await supabase.storage.from("covers").upload(path, file);
+    if (error) return setError(error.message);
+
+    const url = supabase.storage.from("covers").getPublicUrl(path).data.publicUrl;
+    setDraft((current) => current && { ...current, cover: url });
+  }
+
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -59,6 +77,8 @@ function EntryCard({
                   <option key={name} value={name} />
                 ))}
               </datalist>
+              <label>Or upload an image</label>
+              <input type="file" accept="image/*" onChange={uploadCover} />
             </>
           )}
 
